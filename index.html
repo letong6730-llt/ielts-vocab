@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>IELTS 真经词库 · 艾宾浩斯 & Pencil 伴学版</title>
+  <title>IELTS 真经词库 · 120Hz Pencil 伴学版</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* 顶部导航 */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -47,83 +46,29 @@
       z-index: 20;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 17px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
     .brand span.badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-weight: 600;
+      background: var(--primary-light); color: var(--primary);
+      font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600;
     }
 
-    .nav-tabs {
-      display: flex;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-
+    .nav-tabs { display: flex; background: var(--bg); padding: 4px; border-radius: 12px; gap: 4px; }
     .nav-tabs button {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s;
+      border: none; background: transparent; padding: 7px 14px; border-radius: 8px;
+      font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-
     .nav-tabs button.active {
-      background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .controls-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* 艾宾浩斯到期提醒胶囊 */
     .due-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid #fcd34d;
-      background: #fffbeb;
-      color: #b45309;
-      cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px;
+      font-size: 13px; font-weight: 700; border: 1px solid #fcd34d; background: #fffbeb; color: #b45309; cursor: pointer;
     }
-    .due-pill.has-due {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #dc2626;
-      animation: pulseGlow 2.2s infinite;
-    }
-    .due-pill.all-clear {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #059669;
-      animation: none;
-    }
+    .due-pill.has-due { background: #fef2f2; border-color: #fca5a5; color: #dc2626; animation: pulseGlow 2.2s infinite; }
+    .due-pill.all-clear { background: #ecfdf5; border-color: #a7f3d0; color: #059669; animation: none; }
 
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25); }
@@ -131,248 +76,86 @@
     }
 
     select, input[type="number"], button.btn {
-      font-family: inherit;
-      font-size: 13.5px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.15s;
+      font-family: inherit; font-size: 13.5px; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
     }
-
-    button.btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-
+    button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
     button.btn:active { transform: scale(0.97); }
 
-    main {
-      max-width: 1320px;
-      margin: 16px auto;
-      padding: 0 16px 36px;
-    }
-
+    main { max-width: 1320px; margin: 16px auto; padding: 0 16px 36px; }
     .hidden { display: none !important; }
 
-    /* 背诵模式双栏布局 */
-    .recite-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 900px) {
-      .recite-grid { grid-template-columns: 1fr; }
-    }
+    .recite-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 900px) { .recite-grid { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      display: flex;
-      flex-direction: column;
+      background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); display: flex; flex-direction: column;
     }
 
     .word-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
     }
-
-    .chapter-tag {
-      background: #f1f5f9;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .eb-badge {
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 12px;
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
+    .chapter-tag { background: #f1f5f9; padding: 3px 10px; border-radius: 8px; font-weight: 600; color: #334155; }
+    .eb-badge { padding: 3px 10px; border-radius: 8px; font-weight: 600; font-size: 12px; background: #eff6ff; color: #1d4ed8; }
     .eb-badge.due { background: #fef2f2; color: #dc2626; }
     .eb-badge.mastered { background: #ecfdf5; color: #059669; }
 
-    .word-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .word-text {
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #0f172a;
-      word-break: break-word;
-    }
+    .word-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .word-text { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; color: #0f172a; word-break: break-word; }
 
     .star-btn {
-      font-size: 24px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      font-size: 24px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
     .star-btn.starred { background: #fffbeb; border-color: #fcd34d; }
 
-    .phonetic-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .phonetic-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
     .ipa {
-      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-      color: var(--muted);
-      font-size: 15px;
-      background: #f8fafc;
-      padding: 4px 10px;
-      border-radius: 8px;
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; color: var(--muted);
+      font-size: 15px; background: #f8fafc; padding: 4px 10px; border-radius: 8px;
     }
-
     .audio-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 11px;
-      border-radius: 99px;
-      border: 1px solid #dbeafe;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 99px;
+      border: 1px solid #dbeafe; background: var(--primary-light); color: var(--primary);
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    .meaning-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-    }
-
-    .meaning-blur.masked {
-      filter: blur(8px);
-      user-select: none;
-      cursor: pointer;
-    }
-
+    .meaning-box { flex: 1; display: flex; flex-direction: column; gap: 12px; position: relative; }
+    .meaning-blur.masked { filter: blur(8px); user-select: none; cursor: pointer; }
     .mask-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.45);
-      border-radius: 12px;
-      cursor: pointer;
-      z-index: 5;
-      font-weight: 600;
-      color: var(--primary);
-      border: 2px dashed #bfdbfe;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.45); border-radius: 12px; cursor: pointer; z-index: 5;
+      font-weight: 600; color: var(--primary); border: 2px dashed #bfdbfe;
     }
 
     .section-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--muted); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between;
     }
-
     .zh-meaning {
-      font-size: 17.5px;
-      font-weight: 600;
-      color: #0f172a;
-      background: #f8fafc;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border-left: 4px solid var(--primary);
+      font-size: 17.5px; font-weight: 600; color: #0f172a; background: #f8fafc;
+      padding: 11px 14px; border-radius: 10px; border-left: 4px solid var(--primary);
     }
-
     .en-meaning {
-      font-size: 14.5px;
-      color: #334155;
-      background: #f0fdf4;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border-left: 4px solid var(--success);
+      font-size: 14.5px; color: #334155; background: #f0fdf4;
+      padding: 11px 14px; border-radius: 10px; border-left: 4px solid var(--success);
     }
-
-    .note-box {
-      font-size: 13.5px;
-      color: #92400e;
-      background: #fffbeb;
-      padding: 9px 13px;
-      border-radius: 10px;
-    }
-
+    .note-box { font-size: 13.5px; color: #92400e; background: #fffbeb; padding: 9px 13px; border-radius: 10px; }
     .example-box {
-      font-size: 14px;
-      color: #334155;
-      background: #f8fafc;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      font-size: 14px; color: #334155; background: #f8fafc;
+      padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
     }
 
-    /* 艾宾浩斯记忆反馈栏 */
     .eb-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
     }
-
     .eb-btn {
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: 0.15s;
+      padding: 10px 8px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-weight: 700; font-size: 14px;
     }
     .eb-btn small { font-weight: 500; font-size: 11.5px; opacity: 0.8; }
     .eb-btn.forgot { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
@@ -380,36 +163,16 @@
     .eb-btn.known  { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
     .eb-btn:active { transform: scale(0.96); }
 
-    .word-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      gap: 10px;
-    }
+    .word-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; }
 
-    /* 渐隐书写板 */
-    .pad-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pad-tools {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
+    /* 双层极速书写板 */
+    .pad-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pad-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
 
     .canvas-wrap {
       position: relative;
       flex: 1;
-      min-height: 420px;
+      min-height: 430px;
       border-radius: 14px;
       border: 2px solid #cbd5e1;
       background-color: #ffffff;
@@ -419,174 +182,77 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .canvas-hint {
+    .canvas-wrap canvas {
       position: absolute;
-      top: 12px;
-      left: 14px;
-      font-size: 12px;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-
-    canvas {
-      display: block;
+      inset: 0;
       width: 100%;
       height: 100%;
+      display: block;
       touch-action: none;
-      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #fadeCanvas { z-index: 1; pointer-events: none; }
+    #liveCanvas { z-index: 2; cursor: crosshair; }
+
+    .canvas-hint {
+      position: absolute; top: 12px; left: 14px; font-size: 12px;
+      color: #94a3b8; pointer-events: none; z-index: 3;
     }
 
     /* 检验模式 */
     .quiz-container { max-width: 780px; margin: 0 auto; }
-
-    .quiz-subtabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    .quiz-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .quiz-subtabs button {
-      flex: 1;
-      min-width: 140px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; min-width: 140px; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); font-weight: 600; cursor: pointer;
     }
-
-    .quiz-subtabs button.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .quiz-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
+    .quiz-subtabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .quiz-stats { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 
     .scribble-box {
-      width: 100%;
-      font-size: 28px;
-      font-weight: 700;
-      padding: 20px 18px;
-      border-radius: 14px;
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
+      width: 100%; font-size: 28px; font-weight: 700; padding: 20px 18px;
+      border-radius: 14px; border: 2px dashed #94a3b8; background: #f8fafc;
       background-image: linear-gradient(to bottom, transparent 94%, #cbd5e1 95%);
-      text-align: center;
-      color: #0f172a;
-      outline: none;
-      margin: 14px 0;
+      text-align: center; color: #0f172a; outline: none; margin: 14px 0;
     }
-
     .scribble-box:focus { border-color: var(--primary); background-color: #fff; }
 
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 18px 0;
-    }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
     @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
 
     .option-btn {
-      padding: 15px;
-      text-align: left;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
+      padding: 15px; text-align: left; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 15px; font-weight: 500; cursor: pointer;
     }
     .option-btn.correct { background: #ecfdf5; border-color: var(--success); color: #065f46; font-weight: 700; }
     .option-btn.wrong { background: #fef2f2; border-color: var(--danger); color: #991b1b; }
 
-    .feedback-banner {
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-top: 12px;
-      font-size: 15px;
-    }
+    .feedback-banner { padding: 14px 16px; border-radius: 12px; margin-top: 12px; font-size: 15px; }
     .feedback-banner.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .feedback-banner.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-    /* 词库管理 & PDF 提取 */
-    .manage-grid {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .eb-dashboard {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
+    /* 词库管理 */
+    .manage-grid { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .eb-dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
     @media (max-width: 640px) { .eb-dashboard { grid-template-columns: repeat(2, 1fr); } }
-
-    .stat-tile {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
+    .stat-tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
     .stat-tile .num { font-size: 24px; font-weight: 800; color: var(--text); }
     .stat-tile .lbl { font-size: 12px; color: var(--muted); }
 
-    .pdf-box {
-      background: #f8fafc;
-      border: 1.5px dashed #93c5fd;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
+    .import-box { background: #f8fafc; border: 1.5px dashed #93c5fd; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
     textarea.import-area {
-      width: 100%;
-      min-height: 170px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      resize: vertical;
-      margin: 10px 0;
+      width: 100%; min-height: 170px; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; resize: vertical; margin: 10px 0;
     }
 
-    .word-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      margin-top: 12px;
-    }
-    .word-table th, .word-table td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pill-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      user-select: none;
-    }
+    .word-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    .word-table th, .word-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    .pill-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
   </style>
 </head>
 <body>
@@ -594,17 +260,17 @@
 <header>
   <div class="brand">
     <span>📖 IELTS 真经词库</span>
-    <span class="badge">艾宾浩斯 + Pencil</span>
+    <span class="badge">22章 + 120Hz书写板</span>
   </div>
 
   <div class="nav-tabs">
     <button id="tab-recite" class="active" onclick="switchMode('recite')">背诵 + 书写板</button>
     <button id="tab-quiz" onclick="switchMode('quiz')">检验测试</button>
-    <button id="tab-manage" onclick="switchMode('manage')">PDF导入 & 记忆曲线</button>
+    <button id="tab-manage" onclick="switchMode('manage')">词库导入 & 记忆曲线</button>
   </div>
 
   <div class="controls-bar">
-    <button id="duePillBtn" class="due-pill" onclick="jumpToDueReview()" title="点击立即复习到期单词">
+    <button id="duePillBtn" class="due-pill" onclick="jumpToDueReview()">
       🔔 待复习: <span id="dueCountBadge">0</span>
     </button>
     <select id="chapterSelect" onchange="onFilterChange()"></select>
@@ -623,7 +289,7 @@
           <span class="chapter-tag" id="cardChapter">Ch1 自然地理</span>
           <span class="eb-badge" id="cardEbStatus">新词 · 未学习</span>
         </div>
-        <span id="cardProgress">1 / 20</span>
+        <span id="cardProgress">1 / 88</span>
       </div>
 
       <div class="word-title-row">
@@ -648,7 +314,7 @@
         <div id="meaningContent" class="meaning-blur">
           <div>
             <div class="section-label">中文释义</div>
-            <div class="zh-meaning" id="cardZh">n. 大气层；气氛，氛围</div>
+            <div class="zh-meaning" id="cardZh">...</div>
           </div>
 
           <div style="margin-top:10px;">
@@ -674,19 +340,15 @@
         </div>
       </div>
 
-      <!-- 艾宾浩斯记忆反馈 -->
       <div class="eb-actions">
         <button class="eb-btn forgot" onclick="rateWord('forgot')">
-          <span>😵 没记住</span>
-          <small>10分钟后重现</small>
+          <span>😵 没记住</span><small>10分钟后重现</small>
         </button>
         <button class="eb-btn vague" onclick="rateWord('vague')">
-          <span>🤔 有点模糊</span>
-          <small>12小时后复习</small>
+          <span>🤔 有点模糊</span><small>12小时后复习</small>
         </button>
         <button class="eb-btn known" onclick="rateWord('known')">
-          <span>😎 记住了</span>
-          <small id="nextIntervalHint">1天后复习</small>
+          <span>😎 记住了</span><small id="nextIntervalHint">1天后复习</small>
         </button>
       </div>
 
@@ -697,12 +359,12 @@
       </div>
     </div>
 
-    <!-- 右：渐隐书写板 -->
+    <!-- 右：双层极速渐隐书写板 -->
     <div class="card">
       <div class="pad-header">
-        <strong style="font-size:15px;">✏️ Pencil 渐隐默写板</strong>
+        <strong style="font-size:15px;">✏️ Pencil 极速渐隐书写板</strong>
         <div class="pad-tools">
-          <label class="pill-toggle" title="开启后手指触碰不会画画，防止手掌误触">
+          <label class="pill-toggle" title="开启后手指触碰不会画画，手掌放心搭屏幕">
             <input type="checkbox" id="pencilOnlyToggle" /> 仅 Pencil
           </label>
           <select id="fadeTimeSelect">
@@ -721,8 +383,9 @@
       </div>
 
       <div class="canvas-wrap" id="scratchpadWrap">
-        <div class="canvas-hint">使用 Apple Pencil 边听边写，抬笔数秒后笔迹自动淡出…</div>
-        <canvas id="scratchpad"></canvas>
+        <div class="canvas-hint">断笔/连笔均零延迟 · 抬笔数秒后笔迹自动淡出…</div>
+        <canvas id="fadeCanvas"></canvas>
+        <canvas id="liveCanvas"></canvas>
       </div>
     </div>
   </section>
@@ -744,64 +407,53 @@
     </div>
   </section>
 
-  <!-- 3. 词库导入 & PDF解析 & 艾宾浩斯面板 -->
+  <!-- 3. 词库导入 & 记忆曲线 -->
   <section id="view-manage" class="manage-grid hidden">
-
-    <!-- 艾宾浩斯记忆进度面板 -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h3 style="margin:0;">📈 艾宾浩斯记忆曲线总览</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" onclick="exportCalendarReminder()">📅 添加明日复习到 iPad 日历 (.ics)</button>
-          <button class="btn" onclick="enableBrowserNotification()">🔔 开启网页弹窗提醒</button>
+          <button class="btn" onclick="enableBrowserNotification()">🔔 开启网页提醒</button>
         </div>
       </div>
-      <p style="font-size:13px; color:var(--muted); margin:6px 0 4px;">
-        遗忘曲线节奏：<b>10分钟 → 12小时 → 1天 → 2天 → 4天 → 7天 → 15天</b>（背诵卡片点反馈或测试答对/错都会自动更新曲线）。
-      </p>
       <div class="eb-dashboard" id="ebDashboard"></div>
     </div>
 
-    <!-- PDF 提取 & 批量导入 -->
     <div class="card">
-      <h3 style="margin-top:0;">📄 从 PDF 提取《雅思词汇真经》（本地解析，不上传）</h3>
+      <h3 style="margin-top:0;">📥 批量导入词库（支持直接选 TXT / CSV 文件）</h3>
 
-      <div class="pdf-box">
+      <div class="import-box">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-          <input type="file" id="pdfFileInput" accept="application/pdf" style="max-width:240px;" />
-          <label style="font-size:13px;">
-            起始页：<input type="number" id="pdfStartPage" value="1" min="1" style="width:70px;" />
+          <label class="btn btn-primary" style="display:inline-flex; align-items:center; gap:6px;">
+            📂 一键导入 TXT / CSV 词表文件
+            <input type="file" accept=".txt,.csv,.tsv" onchange="importFromTextFile(event)" style="display:none;" />
           </label>
-          <label style="font-size:13px;">
-            结束页：<input type="number" id="pdfEndPage" value="15" min="1" style="width:70px;" />
-          </label>
-          <button class="btn btn-primary" onclick="parsePdfFile()">🔍 提取 PDF 单词</button>
+          <button class="btn" onclick="copyAiPrompt()">📋 复制 AI 提取提示词（配合 PDF 截图使用）</button>
         </div>
-        <div id="pdfStatus" style="font-size:13px; color:var(--muted); margin-top:8px;">
-          提示：如果你的 PDF 是<b>文字版</b>，上面选择页码范围点击提取，会自动识别单词与中文填进下方文本框；如果是<b>扫描图片版 PDF</b>，建议点击右侧复制提示词，把 PDF 发给 Kimi / DeepSeek / ChatGPT 10秒转成文本。
-          <button class="btn" style="padding:3px 9px; font-size:12px; margin-left:6px;" onclick="copyAiPrompt()">📋 复制 AI 提取提示词</button>
+        <div style="font-size:13px; color:var(--muted); margin-top:8px;">
+          如果你从网上找到了现成的《雅思词汇真经》<code>.txt</code> 或 <code>.csv</code> 词表，直接点上面蓝色按钮选中文件即可 1 秒导入全部数千词（支持 <code>|</code>、Tab、逗号或“单词 音标 释义”格式）。
         </div>
       </div>
 
-      <div class="section-label">待导入预览 / 文本编辑区（每行格式：单词 | 中文释义 | 章节名）</div>
-      <textarea id="importText" class="import-area" placeholder="点击上方“提取 PDF 单词”会自动填充到这里；也可以手动粘贴：
+      <div class="section-label">或在此手动粘贴文本（每行格式：单词 | 中文释义 | 章节名）</div>
+      <textarea id="importText" class="import-area" placeholder="例如：
 peninsula | n. 半岛 | Ch1 自然地理
 volcano | n. 火山 | Ch1 自然地理"></textarea>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="importBulkWords()">✅ 导入并追加到词库</button>
-        <button class="btn" onclick="exportBackup()">导出 JSON 备份 (含曲线与生词本)</button>
+        <button class="btn btn-primary" onclick="importBulkWords()">✅ 将上方文本追加到词库</button>
+        <button class="btn" onclick="exportBackup()">导出 JSON 备份</button>
         <label class="btn" style="display:inline-flex; align-items:center;">
           恢复 JSON 备份 <input type="file" accept=".json" onchange="importBackupJson(event)" style="display:none;" />
         </label>
-        <button class="btn" style="color:var(--danger);" onclick="resetDefaultWords()">恢复初始词库</button>
+        <button class="btn" style="color:var(--danger);" onclick="resetDefaultWords()">恢复内置22章词库</button>
       </div>
     </div>
 
-    <!-- 生词本与词表管理 -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h3 style="margin:0;">⭐ 词库明细与复习状态 (<span id="manageCount">0</span>)</h3>
+        <h3 style="margin:0;">⭐ 词库明细 (<span id="manageCount">0</span>)</h3>
         <label class="pill-toggle">
           <input type="checkbox" id="manageOnlyStar" onchange="renderManageTable()" /> 仅显示生词本 ⭐
         </label>
@@ -810,12 +462,7 @@ volcano | n. 火山 | Ch1 自然地理"></textarea>
         <table class="word-table">
           <thead>
             <tr>
-              <th>收藏</th>
-              <th>单词</th>
-              <th>中文释义</th>
-              <th>章节</th>
-              <th>艾宾浩斯状态</th>
-              <th>操作</th>
+              <th>收藏</th><th>单词</th><th>中文释义</th><th>章节</th><th>艾宾浩斯状态</th><th>操作</th>
             </tr>
           </thead>
           <tbody id="manageTableBody"></tbody>
@@ -825,52 +472,162 @@ volcano | n. 火山 | Ch1 自然地理"></textarea>
   </section>
 </main>
 
-<!-- PDF.js v3 本地/在线双兼容加载 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <script>
-// ================= 1. 初始示例词库 =================
-const DEFAULT_WORDS = [
-  { word: "atmosphere", phonetic: "/ˈætməsfɪə(r)/", chapter: "Ch1 自然地理", zh: "n. 大气层；气氛，氛围", en: "The envelope of gases surrounding the earth or another planet; the pervading tone or mood of a place.", note: "atmo(气) + sphere(球体) → 气体球 → 大气层", example: "Human activities have significantly altered the composition of the Earth's atmosphere." },
-  { word: "glacier", phonetic: "/ˈɡlæsiə(r)/", chapter: "Ch1 自然地理", zh: "n. 冰川，冰河", en: "A slowly moving mass or river of ice formed by the accumulation and compaction of snow on mountains.", note: "glaci(冰) + er → 冰川", example: "Melting glaciers contribute directly to rising global sea levels." },
-  { word: "erosion", phonetic: "/ɪˈrəʊʒn/", chapter: "Ch1 自然地理", zh: "n. 侵蚀，腐蚀，水土流失", en: "The process of eroding or being eroded by wind, water, or other natural agents.", note: "e(出) + ros(咬) + ion → 被咬掉一块 → 侵蚀", example: "Coastal erosion threatens many seaside villages around the world." },
-  { word: "peninsula", phonetic: "/pəˈnɪnsjələ/", chapter: "Ch1 自然地理", zh: "n. 半岛", en: "A piece of land almost surrounded by water or projecting out into a body of water.", note: "pen(几乎) + insula(岛) → 几乎是岛 → 半岛", example: "The Iberian Peninsula is located in the southwest corner of Europe." },
-  { word: "latitude", phonetic: "/ˈlætɪtjuːd/", chapter: "Ch1 自然地理", zh: "n. 纬度；(行动或言论的)自由空间", en: "The angular distance of a place north or south of the earth's equator.", note: "lat(宽广) + itude → 纬度；对比 longitude(经度)", example: "Regions at high latitudes experience much longer winter nights." },
-  { word: "earthquake", phonetic: "/ˈɜːθkweɪk/", chapter: "Ch1 自然地理", zh: "n. 地震", en: "A sudden and violent shaking of the ground, sometimes causing great destruction.", note: "earth(地) + quake(震动)", example: "Modern skyscrapers are engineered to withstand severe earthquakes." },
-
-  { word: "photosynthesis", phonetic: "/ˌfəʊtəʊˈsɪnθəsɪs/", chapter: "Ch2 植物研究", zh: "n. 光合作用", en: "The process by which green plants use sunlight to synthesize foods from carbon dioxide and water.", note: "photo(光) + syn(一起) + thesis(放) → 用光把物质合成", example: "During photosynthesis, plants absorb carbon dioxide and release oxygen." },
-  { word: "pollen", phonetic: "/ˈpɒlən/", chapter: "Ch2 植物研究", zh: "n. 花粉", en: "A fine powdery substance discharged from the male part of a flower.", note: "词源同 powder(粉末)", example: "Many people suffer from seasonal allergies caused by airborne pollen." },
-  { word: "sprout", phonetic: "/spraʊt/", chapter: "Ch2 植物研究", zh: "v. 发芽，抽条；n. 新芽", en: "To put forth shoots; to begin to grow or develop.", note: "同源词 spray(嫩枝)", example: "New green leaves began to sprout after the spring rain." },
-  { word: "cultivate", phonetic: "/ˈkʌltɪveɪt/", chapter: "Ch2 植物研究", zh: "v. 耕作，栽培；培养(能力/关系)", en: "To prepare and use land for crops; to try to develop a quality or skill.", note: "cult(耕种/培养) + ivate → 栽培", example: "Early human societies learned to cultivate wheat and barley." },
-  { word: "harvest", phonetic: "/ˈhɑːvɪst/", chapter: "Ch2 植物研究", zh: "n./v. 收获，收割", en: "The process or period of gathering in crops.", note: "联想：Autumn is the harvest season.", example: "Farmers worked from dawn until dusk to bring in the autumn harvest." },
-  { word: "vegetation", phonetic: "/ˌvedʒəˈteɪʃn/", chapter: "Ch2 植物研究", zh: "n. [总称] 植被，植物，草木", en: "Plants considered collectively, especially those found in a particular area.", note: "veget(植物/生机) + ation", example: "Dense tropical vegetation covers more than half of the island." },
-
-  { word: "predator", phonetic: "/ˈpredətə(r)/", chapter: "Ch3 动物保护", zh: "n. 捕食性动物，掠食者", en: "An animal that naturally preys on others.", note: "predat(掠夺) + or；反义词 prey(猎物)", example: "Owls and hawks are natural predators of small rodents." },
-  { word: "habitat", phonetic: "/ˈhæbɪtæt/", chapter: "Ch3 动物保护", zh: "n. (动植物的)栖息地，产地", en: "The natural home or environment of an animal, plant, or other organism.", note: "habit(居住) + at(地点) → 居住地", example: "Deforestation is destroying the natural habitat of giant pandas." },
-  { word: "migrate", phonetic: "/maɪˈɡreɪt/", chapter: "Ch3 动物保护", zh: "v. (鸟类/动物)迁徙；(人)移居", en: "To move from one region or habitat to another according to the seasons.", note: "migr(移动) + ate → 迁徙", example: "Millions of monarch butterflies migrate south to Mexico every autumn." },
-  { word: "extinction", phonetic: "/ɪkˈstɪŋkʃn/", chapter: "Ch3 动物保护", zh: "n. 灭绝，消亡", en: "The state or process of a species ceasing to exist.", note: "ex(出) + stinct(熄灭) → 火彻底灭了 → 灭绝", example: "Conservation programs aim to save endangered species from extinction." },
-  { word: "camouflage", phonetic: "/ˈkæməflɑːʒ/", chapter: "Ch3 动物保护", zh: "n./v. 伪装，保护色", en: "The disguising of animals so they blend into their surroundings.", note: "雅思阅读动物适应性高频词", example: "The chameleon changes its skin color as an effective form of camouflage." },
-
-  { word: "curriculum", phonetic: "/kəˈrɪkjələm/", chapter: "Ch4 学校教育", zh: "n. (学校等的)全部课程", en: "The subjects comprising a course of study in a school or college.", note: "curr(跑) + iculum → 按路线跑完的课程", example: "Coding and critical thinking have been added to the national curriculum." },
-  { word: "tuition", phonetic: "/tjuˈɪʃn/", chapter: "Ch4 学校教育", zh: "n. 学费；教学，讲授", en: "A sum of money charged for teaching or instruction by a school.", note: "tuit(教导) + ion → 学费", example: "University tuition fees have risen steadily over the past decade." },
-  { word: "discipline", phonetic: "/ˈdɪsəplɪn/", chapter: "Ch4 学校教育", zh: "n. 纪律；学科；v. 训练，管教", en: "Training people to obey rules; a branch of knowledge studied in higher education.", note: "雅思常作“学科”讲 (interdisciplinary 跨学科)", example: "Psychology is a rapidly growing academic discipline." },
-  { word: "plagiarism", phonetic: "/ˈpleɪdʒərɪzəm/", chapter: "Ch4 学校教育", zh: "n. 剽窃，抄袭", en: "The practice of taking someone else's work or ideas as one's own.", note: "雅思学术诚信核心词", example: "Universities impose strict penalties for academic plagiarism." }
+// ================= 1. 覆盖《雅思词汇真经》全部 22 章核心词（简写压缩存储，自动展开并联网补全英英释义与例句） =================
+// 格式：[单词, 音标, 章节, 中文释义, 词根助记(可选)]
+const RAW_CORE_PACK = [
+  // Ch1 自然地理
+  ["atmosphere","/ˈætməsfɪə(r)/","Ch1 自然地理","n. 大气层；气氛，氛围","atmo(气)+sphere(球体)"],
+  ["hydrosphere","/ˈhaɪdrəsfɪə(r)/","Ch1 自然地理","n. 水圈；大气中的水汽","hydro(水)+sphere(球)"],
+  ["lithosphere","/ˈlɪθəsfɪə(r)/","Ch1 自然地理","n. 岩石圈","litho(石头)+sphere(球)"],
+  ["glacier","/ˈɡlæsiə(r)/","Ch1 自然地理","n. 冰川，冰河","glaci(冰)+er"],
+  ["erosion","/ɪˈrəʊʒn/","Ch1 自然地理","n. 侵蚀，腐蚀，水土流失","e(出)+ros(咬)+ion"],
+  ["peninsula","/pəˈnɪnsjələ/","Ch1 自然地理","n. 半岛","pen(几乎)+insula(岛)"],
+  ["latitude","/ˈlætɪtjuːd/","Ch1 自然地理","n. 纬度；自由空间","对比 longitude 经度"],
+  ["tsunami","/tsuːˈnɑːmi/","Ch1 自然地理","n. 海啸","日语外来词 tsu(港)+nami(波)"],
+  ["drought","/draʊt/","Ch1 自然地理","n. 干旱，旱灾","dry 干燥"],
+  ["avalanche","/ˈævəlɑːnʃ/","Ch1 自然地理","n. 雪崩；(比喻)大量涌来",""],
+  // Ch2 植物研究
+  ["photosynthesis","/ˌfəʊtəʊˈsɪnθəsɪs/","Ch2 植物研究","n. 光合作用","photo(光)+synthesis(合成)"],
+  ["pollen","/ˈpɒlən/","Ch2 植物研究","n. 花粉","同源 powder(粉末)"],
+  ["sprout","/spraʊt/","Ch2 植物研究","v. 发芽，抽条；n. 新芽",""],
+  ["cultivate","/ˈkʌltɪveɪt/","Ch2 植物研究","v. 耕作，栽培；培养","cult(耕种)+ivate"],
+  ["vegetation","/ˌvedʒəˈteɪʃn/","Ch2 植物研究","n. [总称] 植被，植物","veget(植物)+ation"],
+  ["botany","/ˈbɒtəni/","Ch2 植物研究","n. 植物学","botanical 植物的"],
+  ["germinate","/ˈdʒɜːmɪneɪt/","Ch2 植物研究","v. 发芽，萌芽；开始发展","germ(芽/胚)+inate"],
+  ["fertilizer","/ˈfɜːtəlaɪzə(r)/","Ch2 植物研究","n. 肥料，化肥","fertile 肥沃的"],
+  // Ch3 动物保护
+  ["predator","/ˈpredətə(r)/","Ch3 动物保护","n. 捕食性动物，掠食者","反义词 prey 猎物"],
+  ["habitat","/ˈhæbɪtæt/","Ch3 动物保护","n. (动植物的)栖息地","habit(居住)+at"],
+  ["migrate","/maɪˈɡreɪt/","Ch3 动物保护","v. (动物)迁徙；移居","migr(移动)+ate"],
+  ["extinction","/ɪkˈstɪŋkʃn/","Ch3 动物保护","n. 灭绝，消亡","ex+stinct(熄灭)"],
+  ["camouflage","/ˈkæməflɑːʒ/","Ch3 动物保护","n./v. 伪装，保护色","阅读动物适应高频词"],
+  ["hibernate","/ˈhaɪbəneɪt/","Ch3 动物保护","v. 冬眠，蛰伏","hibern(冬天)+ate"],
+  ["nocturnal","/nɒkˈtɜːnl/","Ch3 动物保护","adj. 夜间的，夜行性的","noct(夜)+urnal"],
+  ["endangered","/ɪnˈdeɪndʒəd/","Ch3 动物保护","adj. 濒临灭绝的","en(使)+danger(危险)"],
+  // Ch4 太空探索
+  ["astronomy","/əˈstrɒnəmi/","Ch4 太空探索","n. 天文学","astro(星星)+nomy(学科)"],
+  ["orbit","/ˈɔːbɪt/","Ch4 太空探索","n. 轨道；v. 绕轨道运行","orb(球/圆)+it"],
+  ["gravity","/ˈɡrævəti/","Ch4 太空探索","n. 重力，地心引力；严重性","grav(重)+ity"],
+  ["meteorite","/ˈmiːtiəraɪt/","Ch4 太空探索","n. 陨石，流星","meteor(流星)+ite(石头)"],
+  ["satellite","/ˈsætəlaɪt/","Ch4 太空探索","n. 卫星，人造卫星",""],
+  ["vacuum","/ˈvækjuəm/","Ch4 太空探索","n. 真空；空白","vac(空)+uum"],
+  // Ch5 学校教育
+  ["curriculum","/kəˈrɪkjələm/","Ch5 学校教育","n. (学校)全部课程","curr(跑)+iculum"],
+  ["tuition","/tjuˈɪʃn/","Ch5 学校教育","n. 学费；教学，讲授","tuit(教导)+ion"],
+  ["discipline","/ˈdɪsəplɪn/","Ch5 学校教育","n. 纪律；学科；v. 训练","interdisciplinary 跨学科"],
+  ["plagiarism","/ˈpleɪdʒərɪzəm/","Ch5 学校教育","n. 剽窃，抄袭","学术诚信核心词"],
+  ["pedagogy","/ˈpedəɡɒdʒi/","Ch5 学校教育","n. 教学法，教育学","ped(儿童)+agogy(引导)"],
+  ["literacy","/ˈlɪtərəsi/","Ch5 学校教育","n. 读写能力，识字","liter(文字)+acy"],
+  // Ch6 科技发明
+  ["innovation","/ˌɪnəˈveɪʃn/","Ch6 科技发明","n. 创新，革新","in+nov(新)+ation"],
+  ["patent","/ˈpeɪtnt/","Ch6 科技发明","n. 专利权；adj. 专利的",""],
+  ["prototype","/ˈprəʊtətaɪp/","Ch6 科技发明","n. 原型，雏形","proto(原始)+type(模型)"],
+  ["algorithm","/ˈælɡərɪðəm/","Ch6 科技发明","n. 算法，计算程序",""],
+  ["obsolete","/ˌɒbsəˈliːt/","Ch6 科技发明","adj. 淘汰的，过时的","写作科技替换高频词"],
+  ["breakthrough","/ˈbreɪkθruː/","Ch6 科技发明","n. 重大突破，实质进展","break+through"],
+  // Ch7 文化历史
+  ["heritage","/ˈherɪtɪdʒ/","Ch7 文化历史","n. 遗产，传统","herit(继承)+age"],
+  ["archaeology","/ˌɑːkiˈɒlədʒi/","Ch7 文化历史","n. 考古学","archae(古老)+ology"],
+  ["artifact","/ˈɑːtɪfækt/","Ch7 文化历史","n. 手工艺品，文物","art(技艺)+fact(做)"],
+  ["indigenous","/ɪnˈdɪdʒənəs/","Ch7 文化历史","adj. 土著的，本土的","indi(内)+gen(产生)"],
+  ["dynasty","/ˈdɪnəsti/","Ch7 文化历史","n. 王朝，朝代",""],
+  ["preservation","/ˌprezəˈveɪʃn/","Ch7 文化历史","n. 保护，保存，维护","pre(提前)+serv(保留)"],
+  // Ch8 语言演化
+  ["dialect","/ˈdaɪəlekt/","Ch8 语言演化","n. 方言，土语","dia(跨)+lect(说)"],
+  ["bilingual","/ˌbaɪˈlɪŋɡwəl/","Ch8 语言演化","adj. 双语的","bi(二)+lingu(语言)"],
+  ["terminology","/ˌtɜːmɪˈnɒlədʒi/","Ch8 语言演化","n. 专业术语","term(术语)+ology"],
+  ["decipher","/dɪˈsaɪfə(r)/","Ch8 语言演化","v. 破译，辨认(难懂文字)","de(去除)+cipher(密码)"],
+  ["articulate","/ɑːˈtɪkjuleɪt/","Ch8 语言演化","v. 清晰表达；adj. 善于表达的",""],
+  // Ch9 娱乐运动
+  ["recreation","/ˌrekriˈeɪʃn/","Ch9 娱乐运动","n. 娱乐，消遣","re(再次)+create(创造精力)"],
+  ["stamina","/ˈstæmɪnə/","Ch9 娱乐运动","n. 耐力，持久力",""],
+  ["tournament","/ˈtʊənəmənt/","Ch9 娱乐运动","n. 锦标赛，联赛",""],
+  ["choreography","/ˌkɒriˈɒɡrəfi/","Ch9 娱乐运动","n. 编舞，舞蹈设计",""],
+  // Ch10 物品材料
+  ["synthetic","/sɪnˈθetɪk/","Ch10 物品材料","adj. 合成的，人造的","syn(一起)+thet(放)"],
+  ["fragile","/ˈfrædʒaɪl/","Ch10 物品材料","adj. 易碎的，脆弱的","frag(碎)+ile"],
+  ["durable","/ˈdjʊərəbl/","Ch10 物品材料","adj. 耐用的，持久的","dur(持久)+able"],
+  ["transparent","/trænsˈpærənt/","Ch10 物品材料","adj. 透明的；显而易见的","trans(穿过)+par(看见)"],
+  // Ch11 时尚潮流
+  ["aesthetic","/iːsˈθetɪk/","Ch11 时尚潮流","adj. 美学的，审美的",""],
+  ["extravagant","/ɪkˈstrævəɡənt/","Ch11 时尚潮流","adj. 奢侈的，铺张的","extra(超出)+vag(漫游)"],
+  ["tailor","/ˈteɪlə(r)/","Ch11 时尚潮流","n. 裁缝；v. 专门定制","tailored 定制的"],
+  ["fad","/fæd/","Ch11 时尚潮流","n. 一时的狂热，短暂风尚",""],
+  // Ch12 饮食健康
+  ["nutrition","/njuˈtrɪʃn/","Ch12 饮食健康","n. 营养，营养学","nutri(滋养)+tion"],
+  ["obesity","/əʊˈbiːsəti/","Ch12 饮食健康","n. 肥胖，过度肥胖","obese 肥胖的"],
+  ["additive","/ˈædətɪv/","Ch12 饮食健康","n. 添加剂；adj. 附加的","add(加)+itive"],
+  ["calorie","/ˈkæləri/","Ch12 饮食健康","n. 卡路里，热量单位",""],
+  // Ch13 建筑场所
+  ["architecture","/ˈɑːkɪtektʃə(r)/","Ch13 建筑场所","n. 建筑学，建筑风格","arch(首席)+tect(建造)"],
+  ["skyscraper","/ˈskaɪskreɪpə(r)/","Ch13 建筑场所","n. 摩天大楼","sky+scraper(刮擦者)"],
+  ["infrastructure","/ˈɪnfrəstrʌktʃə(r)/","Ch13 建筑场所","n. 基础设施","infra(下面)+struct(建造)"],
+  ["ventilation","/ˌventɪˈleɪʃn/","Ch13 建筑场所","n. 通风，空气流通","vent(风/孔)+ilation"],
+  // Ch14 交通旅游
+  ["commute","/kəˈmjuːt/","Ch14 交通旅游","v./n. 通勤，上下班往返","com+mut(交换位置)"],
+  ["congestion","/kənˈdʒestʃən/","Ch14 交通旅游","n. 拥挤，堵塞","traffic congestion"],
+  ["pedestrian","/pəˈdestriən/","Ch14 交通旅游","n. 行人；adj. 步行的","ped(脚)+estrian"],
+  ["itinerary","/aɪˈtɪnərəri/","Ch14 交通旅游","n. 行程表，旅行路线","itin(走)+erary"],
+  // Ch15 国家政府
+  ["sovereignty","/ˈsɒvrənti/","Ch15 国家政府","n. 主权，最高统治权","sovereign 君主/主权的"],
+  ["diplomacy","/dɪˈpləʊməsi/","Ch15 国家政府","n. 外交，外交手腕","diplomat 外交官"],
+  ["legislation","/ˌledʒɪsˈleɪʃn/","Ch15 国家政府","n. 立法，法律","legis(法律)+lat(制定)"],
+  ["subsidy","/ˈsʌbsədi/","Ch15 国家政府","n. 补贴，津贴","sub(下面)+sid(坐→支持)"],
+  // Ch16 社会经济
+  ["inflation","/ɪnˈfleɪʃn/","Ch16 社会经济","n. 通货膨胀","in+flat(吹气→膨胀)"],
+  ["recession","/rɪˈseʃn/","Ch16 社会经济","n. 经济衰退，不景气","re(退)+cess(走)"],
+  ["commodity","/kəˈmɒdəti/","Ch16 社会经济","n. 商品，日用品",""],
+  ["monopoly","/məˈnɒpəli/","Ch16 社会经济","n. 垄断，专卖","mono(单一)+poly(卖)"],
+  // Ch17 法律法规
+  ["juvenile","/ˈdʒuːvənaɪl/","Ch17 法律法规","adj. 青少年的；n. 未成年人","juvenile delinquency 青少年犯罪"],
+  ["verdict","/ˈvɜːdɪkt/","Ch17 法律法规","n. 裁决，判决","ver(真实)+dict(说)"],
+  ["deterrent","/dɪˈterənt/","Ch17 法律法规","n. 威慑物；adj. 威慑的","de+terr(吓唬)"],
+  ["enforce","/ɪnˈfɔːs/","Ch17 法律法规","v. 实施，强制执行","en(使)+force(力量)"],
+  // Ch18 沙场征战
+  ["conflict","/ˈkɒnflɪkt/","Ch18 沙场征战","n. 冲突，战争；v. 抵触","con(共同)+flict(打)"],
+  ["strategy","/ˈstrætədʒi/","Ch18 沙场征战","n. 战略，策略",""],
+  ["vulnerable","/ˈvʌlnərəbl/","Ch18 沙场征战","adj. 脆弱的，易受攻击的","vulner(伤)+able"],
+  ["retreat","/rɪˈtriːt/","Ch18 沙场征战","v./n. 撤退，退却","re(向后)+treat(拉)"],
+  // Ch19 社会角色
+  ["adolescent","/ˌædəˈlesnt/","Ch19 社会角色","n. 青少年；adj. 青春期的",""],
+  ["entrepreneur","/ˌɒntrəprəˈnɜː(r)/","Ch19 社会角色","n. 企业家，创业者","entre(进入)+preneur(拿取)"],
+  ["colleague","/ˈkɒliːɡ/","Ch19 社会角色","n. 同事，同僚",""],
+  ["immigrant","/ˈɪmɪɡrənt/","Ch19 社会角色","n. (外来)移民","im(进)+migr(移)"],
+  // Ch20 行为动作
+  ["exaggerate","/ɪɡˈzædʒəreɪt/","Ch20 行为动作","v. 夸大，夸张","ex(出)+agger(堆高)"],
+  ["scrutinize","/ˈskruːtənaɪz/","Ch20 行为动作","v. 仔细检查，细察","scrut(检查)+inize"],
+  ["alleviate","/əˈliːvieɪt/","Ch20 行为动作","v. 减轻，缓和(痛苦/压力)","al+lev(轻)+iate"],
+  ["proliferate","/prəˈlɪfəreɪt/","Ch20 行为动作","v. 激增，迅速繁殖","prol(后代)+ifer(产生)"],
+  // Ch21 身心健康
+  ["chronic","/ˈkrɒnɪk/","Ch21 身心健康","adj. 慢性的，长期的","chron(时间)+ic"],
+  ["symptom","/ˈsɪmptəm/","Ch21 身心健康","n. 症状，征兆","sym+ptom(落到一起)"],
+  ["fatigue","/fəˈtiːɡ/","Ch21 身心健康","n. 疲劳，劳累",""],
+  ["immune","/ɪˈmjuːn/","Ch21 身心健康","adj. 免疫的；免除的",""],
+  // Ch22 时间日期
+  ["chronological","/ˌkrɒnəˈlɒdʒɪkl/","Ch22 时间日期","adj. 按时间顺序的","chron(时间)+logical"],
+  ["simultaneous","/ˌsɪmlˈteɪniəs/","Ch22 时间日期","adj. 同时发生的","simul(相同)+taneous"],
+  ["perpetual","/pəˈpetʃuəl/","Ch22 时间日期","adj. 永久的，连续不断的","per(贯穿)+pet(追求)"],
+  ["transient","/ˈtrænziənt/","Ch22 时间日期","adj. 短暂的，转瞬即逝的","trans(跨过)+ient(走)"]
 ];
 
-// ================= 2. 艾宾浩斯遗忘曲线配置 =================
+const DEFAULT_WORDS = RAW_CORE_PACK.map(([word, phonetic, chapter, zh, note]) => ({
+  word, phonetic, chapter, zh, note: note || "", en: "", example: ""
+}));
+
+// ================= 2. 艾宾浩斯遗忘曲线与存储 =================
 const EB_INTERVALS = [
-  { ms: 10 * 60 * 1000, label: "10分钟" },        // stage 1
-  { ms: 12 * 3600 * 1000, label: "12小时" },      // stage 2
-  { ms: 24 * 3600 * 1000, label: "1天" },         // stage 3
-  { ms: 2 * 24 * 3600 * 1000, label: "2天" },     // stage 4
-  { ms: 4 * 24 * 3600 * 1000, label: "4天" },     // stage 5
-  { ms: 7 * 24 * 3600 * 1000, label: "7天" },     // stage 6
-  { ms: 15 * 24 * 3600 * 1000, label: "15天" }    // stage 7
+  { ms: 10 * 60 * 1000, label: "10分钟" },
+  { ms: 12 * 3600 * 1000, label: "12小时" },
+  { ms: 24 * 3600 * 1000, label: "1天" },
+  { ms: 2 * 24 * 3600 * 1000, label: "2天" },
+  { ms: 4 * 24 * 3600 * 1000, label: "4天" },
+  { ms: 7 * 24 * 3600 * 1000, label: "7天" },
+  { ms: 15 * 24 * 3600 * 1000, label: "15天" }
 ];
 
 const STORAGE_KEYS = {
-  WORDS: "ielts_vocab_words_v1",
+  WORDS: "ielts_vocab_words_v2",
   STARS: "ielts_vocab_stars_v1",
   CACHE: "ielts_vocab_dictcache_v1",
   EB: "ielts_vocab_ebbinghaus_v1"
@@ -879,12 +636,11 @@ const STORAGE_KEYS = {
 let allWords = [];
 let starSet = new Set();
 let dictCache = {};
-let ebMap = {}; // { wordKey: { stage: number, nextReview: timestamp, lastReview: timestamp } }
+let ebMap = {};
 let filteredWords = [];
 let currentIndex = 0;
 let currentMode = "recite";
 
-// 测试状态
 let quizType = "spell";
 let quizQueue = [];
 let quizCurrent = null;
@@ -895,7 +651,20 @@ let stats = { correct: 0, wrong: 0 };
 function loadStorage() {
   try {
     const savedWords = localStorage.getItem(STORAGE_KEYS.WORDS);
-    allWords = savedWords ? JSON.parse(savedWords) : [...DEFAULT_WORDS];
+    // 兼容旧版 v1 词库自动升级合并
+    const oldV1 = localStorage.getItem("ielts_vocab_words_v1");
+    if (savedWords) {
+      allWords = JSON.parse(savedWords);
+    } else if (oldV1) {
+      const oldList = JSON.parse(oldV1);
+      const map = new Map(DEFAULT_WORDS.map(w => [w.word.toLowerCase(), w]));
+      oldList.forEach(w => { if (!map.has(w.word.toLowerCase())) map.set(w.word.toLowerCase(), w); });
+      allWords = [...map.values()];
+      saveWords();
+    } else {
+      allWords = [...DEFAULT_WORDS];
+    }
+
     const savedStars = localStorage.getItem(STORAGE_KEYS.STARS);
     starSet = savedStars ? new Set(JSON.parse(savedStars)) : new Set();
     const savedCache = localStorage.getItem(STORAGE_KEYS.CACHE);
@@ -929,8 +698,7 @@ function formatTimeDiff(ms) {
   if (mins < 60) return `${mins}分钟后`;
   const hrs = Math.round(mins / 60);
   if (hrs < 24) return `${hrs}小时后`;
-  const days = Math.round(hrs / 24);
-  return `${days}天后`;
+  return `${Math.round(hrs / 24)}天后`;
 }
 
 function getEbStatusInfo(wordStr) {
@@ -938,7 +706,7 @@ function getEbStatusInfo(wordStr) {
   if (!rec || rec.stage === 0) return { text: "新词 · 未学习", cls: "" };
   if (rec.stage > EB_INTERVALS.length) return { text: "✅ 长期记忆已掌握", cls: "mastered" };
   const diff = rec.nextReview - Date.now();
-  if (diff <= 0) return { text: `🔔 第${rec.stage}轮 · 已到期需复习`, cls: "due" };
+  if (diff <= 0) return { text: `🔔 第${rec.stage}轮 · 已到期`, cls: "due" };
   return { text: `第${rec.stage}轮 · ${formatTimeDiff(diff)}复习`, cls: "" };
 }
 
@@ -951,9 +719,8 @@ function updateDueBadge() {
 }
 
 function jumpToDueReview() {
-  const dueCount = getDueWords().length;
-  if (dueCount === 0) {
-    alert("太棒了！当前没有到期的复习单词，可以继续学习新词～");
+  if (getDueWords().length === 0) {
+    alert("当前没有到期的复习单词，可以继续学新词～");
     return;
   }
   document.getElementById("chapterSelect").value = "DUE";
@@ -968,15 +735,9 @@ function rateWord(action) {
   const curStage = ebMap[key]?.stage || 0;
   let newStage = curStage;
 
-  if (action === "forgot") {
-    newStage = 1; // 10分钟后重现
-    starSet.add(key);
-    saveStars();
-  } else if (action === "vague") {
-    newStage = Math.max(2, curStage); // 12小时后复习
-  } else if (action === "known") {
-    newStage = curStage + 1;
-  }
+  if (action === "forgot") { newStage = 1; starSet.add(key); saveStars(); }
+  else if (action === "vague") { newStage = Math.max(2, curStage); }
+  else if (action === "known") { newStage = curStage + 1; }
 
   const intervalObj = EB_INTERVALS[newStage - 1];
   ebMap[key] = {
@@ -988,7 +749,6 @@ function rateWord(action) {
   updateDueBadge();
   populateChapterSelect();
 
-  // 如果当前处于“到期复习”筛选，且该词已经不再到期，刷新列表；否则跳下一词
   if (document.getElementById("chapterSelect").value === "DUE") {
     applyFilter();
     if (currentIndex >= filteredWords.length) currentIndex = 0;
@@ -1018,17 +778,12 @@ function populateChapterSelect() {
 function applyFilter() {
   const val = document.getElementById("chapterSelect").value;
   const now = Date.now();
-  if (val === "ALL") {
-    filteredWords = [...allWords];
-  } else if (val === "DUE") {
-    filteredWords = allWords.filter(w => isWordDue(w.word, now));
-  } else if (val === "NEW") {
-    filteredWords = allWords.filter(w => !ebMap[w.word.toLowerCase()] || ebMap[w.word.toLowerCase()].stage === 0);
-  } else if (val === "STARS") {
-    filteredWords = allWords.filter(w => starSet.has(w.word.toLowerCase()));
-  } else {
-    filteredWords = allWords.filter(w => (w.chapter || "未分类") === val);
-  }
+  if (val === "ALL") filteredWords = [...allWords];
+  else if (val === "DUE") filteredWords = allWords.filter(w => isWordDue(w.word, now));
+  else if (val === "NEW") filteredWords = allWords.filter(w => !ebMap[w.word.toLowerCase()] || ebMap[w.word.toLowerCase()].stage === 0);
+  else if (val === "STARS") filteredWords = allWords.filter(w => starSet.has(w.word.toLowerCase()));
+  else filteredWords = allWords.filter(w => (w.chapter || "未分类") === val);
+
   if (currentIndex >= filteredWords.length) currentIndex = 0;
 }
 
@@ -1045,23 +800,15 @@ function switchMode(mode) {
     document.getElementById(`view-${m}`).classList.toggle("hidden", m !== mode);
     document.getElementById(`tab-${m}`).classList.toggle("active", m === mode);
   });
-
-  if (mode === "recite") {
-    resizeCanvas();
-    renderReciteCard();
-  } else if (mode === "quiz") {
-    initQuiz();
-  } else if (mode === "manage") {
-    renderEbDashboard();
-    renderManageTable();
-  }
+  if (mode === "recite") { resizeCanvas(); renderReciteCard(); }
+  else if (mode === "quiz") initQuiz();
+  else if (mode === "manage") { renderEbDashboard(); renderManageTable(); }
 }
 
-// ================= 4. 背诵卡片 & 词典补全 =================
+// ================= 4. 背诵卡片 & 自动词典补全 =================
 async function fetchDictionaryEnrichment(word) {
   const key = word.toLowerCase().trim();
   if (dictCache[key]) return dictCache[key];
-
   try {
     const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
     if (!res.ok) return null;
@@ -1069,17 +816,14 @@ async function fetchDictionaryEnrichment(word) {
     const entry = data[0];
     if (!entry) return null;
 
-    let ipa = entry.phonetic || "";
-    let audio = "";
+    let ipa = entry.phonetic || "", audio = "";
     if (Array.isArray(entry.phonetics)) {
       for (const p of entry.phonetics) {
         if (!ipa && p.text) ipa = p.text;
         if (!audio && p.audio) audio = p.audio;
       }
     }
-
-    let enDef = "";
-    let example = "";
+    let enDef = "", example = "";
     if (Array.isArray(entry.meanings)) {
       for (const m of entry.meanings) {
         for (const d of (m.definitions || [])) {
@@ -1088,14 +832,11 @@ async function fetchDictionaryEnrichment(word) {
         }
       }
     }
-
     const result = { ipa, audio, enDef, example };
     dictCache[key] = result;
     saveCache();
     return result;
-  } catch (e) {
-    return null;
-  }
+  } catch (e) { return null; }
 }
 
 async function renderReciteCard() {
@@ -1103,7 +844,7 @@ async function renderReciteCard() {
   if (filteredWords.length === 0) {
     document.getElementById("cardWord").textContent = "已清空 🎉";
     document.getElementById("cardIpa").textContent = "";
-    document.getElementById("cardZh").textContent = "当前筛选范围内没有需要背诵/复习的单词啦！请切换右上角分类。";
+    document.getElementById("cardZh").textContent = "当前分类下没有待背单词，请切换右上角筛选分类。";
     document.getElementById("cardEn").textContent = "-";
     document.getElementById("cardExample").textContent = "-";
     document.getElementById("cardProgress").textContent = "0 / 0";
@@ -1119,7 +860,6 @@ async function renderReciteCard() {
   document.getElementById("cardWord").textContent = item.word;
   document.getElementById("cardZh").textContent = item.zh || "暂无中文释义";
 
-  // 艾宾浩斯标签 & 下一阶段提示
   const ebInfo = getEbStatusInfo(item.word);
   const ebBadge = document.getElementById("cardEbStatus");
   ebBadge.textContent = ebInfo.text;
@@ -1134,24 +874,17 @@ async function renderReciteCard() {
   starBtn.classList.toggle("starred", isStar);
 
   const noteWrap = document.getElementById("noteWrapper");
-  if (item.note) {
-    noteWrap.classList.remove("hidden");
-    document.getElementById("cardNote").textContent = item.note;
-  } else {
-    noteWrap.classList.add("hidden");
-  }
+  if (item.note) { noteWrap.classList.remove("hidden"); document.getElementById("cardNote").textContent = item.note; }
+  else noteWrap.classList.add("hidden");
 
   const cached = dictCache[key];
   document.getElementById("cardIpa").textContent = item.phonetic || cached?.ipa || "/.../";
-  document.getElementById("cardEn").textContent = item.en || cached?.enDef || "正在联网获取母语英英释义...";
+  document.getElementById("cardEn").textContent = item.en || cached?.enDef || "正在联网获取英英释义...";
   document.getElementById("cardExample").textContent = item.example || cached?.example || "正在联网获取例句...";
   document.getElementById("dictStatus").textContent = "";
 
   updateMaskState();
-
-  if (document.getElementById("autoSpeakToggle").checked) {
-    speakWord(item.word, "en-GB");
-  }
+  if (document.getElementById("autoSpeakToggle").checked) speakWord(item.word, "en-GB");
 
   if (!item.en || !item.phonetic || !item.example) {
     document.getElementById("dictStatus").textContent = cached ? "已缓存" : "查询中...";
@@ -1163,7 +896,7 @@ async function renderReciteCard() {
         if (!item.example) document.getElementById("cardExample").textContent = enriched.example || "暂无例句";
         document.getElementById("dictStatus").textContent = "已同步词典";
       } else {
-        if (!item.en) document.getElementById("cardEn").textContent = "离线或词库未收录该词条英英释义";
+        if (!item.en) document.getElementById("cardEn").textContent = "离线或词库未收录该词英英释义";
         if (!item.example) document.getElementById("cardExample").textContent = "暂无例句";
         document.getElementById("dictStatus").textContent = "";
       }
@@ -1197,17 +930,13 @@ function shuffleWords() {
     const j = Math.floor(Math.random() * (i + 1));
     [filteredWords[i], filteredWords[j]] = [filteredWords[j], filteredWords[i]];
   }
-  currentIndex = 0;
-  clearScratchpad();
-  renderReciteCard();
+  currentIndex = 0; clearScratchpad(); renderReciteCard();
 }
 function toggleStarCurrent() {
   if (!filteredWords.length) return;
   const key = filteredWords[currentIndex].word.toLowerCase();
   if (starSet.has(key)) starSet.delete(key); else starSet.add(key);
-  saveStars();
-  populateChapterSelect();
-  renderReciteCard();
+  saveStars(); populateChapterSelect(); renderReciteCard();
 }
 
 // ================= 5. 语音朗读 =================
@@ -1226,154 +955,243 @@ function speakWord(word, lang = "en-GB") {
   }
   ttsSpeak(word, lang);
 }
-
 function ttsSpeak(text, lang = "en-GB") {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
-  utter.rate = 0.92;
+  utter.lang = lang; utter.rate = 0.92;
   const voices = window.speechSynthesis.getVoices();
   const matched = voices.find(v => v.lang.replace("_", "-").toLowerCase().startsWith(lang.toLowerCase()));
   if (matched) utter.voice = matched;
   window.speechSynthesis.speak(utter);
 }
-
-function speakCurrent(lang) {
-  if (filteredWords.length) speakWord(filteredWords[currentIndex].word, lang);
-}
+function speakCurrent(lang) { if (filteredWords.length) speakWord(filteredWords[currentIndex].word, lang); }
 function speakExample() {
   const txt = document.getElementById("cardExample").textContent;
   if (txt && !txt.includes("暂无") && !txt.includes("正在联网")) ttsSpeak(txt, "en-GB");
 }
 
-// ================= 6. Apple Pencil 渐隐书写板 =================
-const canvas = document.getElementById("scratchpad");
-const ctx = canvas.getContext("2d");
+// ================= 6. 双层 120Hz 零延迟书写板（彻底解决断笔卡顿） =================
+const wrapEl = document.getElementById("scratchpadWrap");
+const fadeCanvas = document.getElementById("fadeCanvas");
+const liveCanvas = document.getElementById("liveCanvas");
+const fadeCtx = fadeCanvas.getContext("2d");
+const liveCtx = liveCanvas.getContext("2d");
+
 let strokes = [];
+let activePointerId = null;
 let activeStroke = null;
-let dpr = window.devicePixelRatio || 1;
+let lastPt = null;
+let canvasRect = { left: 0, top: 0, width: 0, height: 0 };
+let fadeLoopRunning = false;
+let lastFadeTick = 0;
 
 function resizeCanvas() {
-  const wrap = document.getElementById("scratchpadWrap");
-  if (!wrap || wrap.clientWidth === 0) return;
-  dpr = window.devicePixelRatio || 1;
-  canvas.width = wrap.clientWidth * dpr;
-  canvas.height = wrap.clientHeight * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!wrapEl || wrapEl.clientWidth === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = wrapEl.clientWidth;
+  const h = wrapEl.clientHeight;
+
+  [fadeCanvas, liveCanvas].forEach(c => {
+    c.width = w * dpr;
+    c.height = h * dpr;
+  });
+  fadeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  liveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvasRect = liveCanvas.getBoundingClientRect();
+  drawFadeLayer(performance.now(), true);
 }
 
-function getPointerPos(e) {
-  const rect = canvas.getBoundingClientRect();
-  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-}
+// 彻底拦截 iPadOS Safari 触摸手势劫持
+["touchstart", "touchmove", "touchend"].forEach(evt => {
+  liveCanvas.addEventListener(evt, e => {
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+});
 
-canvas.addEventListener("pointerdown", (e) => {
+liveCanvas.addEventListener("pointerdown", (e) => {
   if (document.getElementById("pencilOnlyToggle").checked && e.pointerType !== "pen") return;
   e.preventDefault();
-  canvas.setPointerCapture(e.pointerId);
-  const pos = getPointerPos(e);
+
+  // 如果上一笔意外未结束，立即收尾
+  if (activeStroke) commitActiveStroke();
+
+  canvasRect = liveCanvas.getBoundingClientRect();
+  activePointerId = e.pointerId;
+  const x = e.clientX - canvasRect.left;
+  const y = e.clientY - canvasRect.top;
+  const w = 2.2 + (e.pressure > 0 ? e.pressure : 0.45) * 2.2;
   const color = document.getElementById("penColorSelect").value;
-  const pressure = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
-  activeStroke = { points: [{ x: pos.x, y: pos.y, w: 2.2 + pressure * 2.5 }], color, endedAt: null };
-  strokes.push(activeStroke);
+
+  lastPt = { x, y, w };
+  activeStroke = { points: [lastPt], color, endedAt: null };
+
+  // 立即落点（防止点 i / 点句号丢失）
+  liveCtx.fillStyle = color;
+  liveCtx.beginPath();
+  liveCtx.arc(x, y, w / 2, 0, Math.PI * 2);
+  liveCtx.fill();
 });
 
-canvas.addEventListener("pointermove", (e) => {
-  if (!activeStroke) return;
+liveCanvas.addEventListener("pointermove", (e) => {
+  if (!activeStroke || e.pointerId !== activePointerId) return;
   e.preventDefault();
-  const pos = getPointerPos(e);
-  const pressure = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
-  activeStroke.points.push({ x: pos.x, y: pos.y, w: 2.2 + pressure * 2.5 });
+
+  const events = (typeof e.getCoalescedEvents === "function") ? e.getCoalescedEvents() : null;
+  const list = (events && events.length > 0) ? events : [e];
+
+  liveCtx.strokeStyle = activeStroke.color;
+  liveCtx.lineCap = "round";
+  liveCtx.lineJoin = "round";
+
+  for (let i = 0; i < list.length; i++) {
+    const ev = list[i];
+    const x = ev.clientX - canvasRect.left;
+    const y = ev.clientY - canvasRect.top;
+    if (Math.hypot(x - lastPt.x, y - lastPt.y) < 0.4) continue;
+    const w = 2.2 + (ev.pressure > 0 ? ev.pressure : 0.45) * 2.2;
+
+    liveCtx.beginPath();
+    liveCtx.lineWidth = w;
+    liveCtx.moveTo(lastPt.x, lastPt.y);
+    liveCtx.lineTo(x, y);
+    liveCtx.stroke();
+
+    lastPt = { x, y, w };
+    activeStroke.points.push(lastPt);
+  }
 });
 
-function finishStroke() {
-  if (activeStroke) { activeStroke.endedAt = performance.now(); activeStroke = null; }
+function commitActiveStroke() {
+  if (!activeStroke) return;
+  activeStroke.endedAt = performance.now();
+  strokes.push(activeStroke);
+  activeStroke = null;
+  activePointerId = null;
+  lastPt = null;
+
+  // 瞬间把这一笔同步画到 fadeCanvas 并清空 liveCanvas，毫无闪烁
+  drawFadeLayer(performance.now(), true);
+  liveCtx.clearRect(0, 0, canvasRect.width || wrapEl.clientWidth, canvasRect.height || wrapEl.clientHeight);
+  ensureFadeLoop();
 }
-canvas.addEventListener("pointerup", finishStroke);
-canvas.addEventListener("pointercancel", finishStroke);
 
-function clearScratchpad() { strokes = []; activeStroke = null; }
+liveCanvas.addEventListener("pointerup", (e) => { if (e.pointerId === activePointerId) commitActiveStroke(); });
+liveCanvas.addEventListener("pointercancel", (e) => { if (e.pointerId === activePointerId) commitActiveStroke(); });
+liveCanvas.addEventListener("pointerleave", (e) => { if (e.pointerId === activePointerId) commitActiveStroke(); });
 
-function renderCanvasLoop(now) {
-  const wrap = document.getElementById("scratchpadWrap");
-  if (wrap && wrap.clientWidth > 0 && currentMode === "recite") {
-    ctx.clearRect(0, 0, wrap.clientWidth, wrap.clientHeight);
-    const holdTime = parseInt(document.getElementById("fadeTimeSelect").value, 10);
-    const fadeDuration = 900;
+function clearScratchpad() {
+  strokes = [];
+  activeStroke = null;
+  activePointerId = null;
+  liveCtx.clearRect(0, 0, wrapEl.clientWidth, wrapEl.clientHeight);
+  fadeCtx.clearRect(0, 0, wrapEl.clientWidth, wrapEl.clientHeight);
+}
 
-    strokes = strokes.filter(s => !s.endedAt || (now - s.endedAt) < (holdTime + fadeDuration));
+function drawFadeLayer(now, force = false) {
+  const w = wrapEl.clientWidth;
+  const h = wrapEl.clientHeight;
+  if (w === 0 || currentMode !== "recite") return;
 
-    for (const s of strokes) {
-      let alpha = 1;
-      if (s.endedAt && holdTime < 9000000) {
-        const elapsed = now - s.endedAt;
-        if (elapsed > holdTime) alpha = Math.max(0, 1 - (elapsed - holdTime) / fadeDuration);
+  const holdTime = parseInt(document.getElementById("fadeTimeSelect").value, 10);
+  const fadeDuration = 900;
+
+  // 检查当前是否有笔画正在淡出或过期需要删除
+  let needsRedraw = force;
+  const prevLen = strokes.length;
+  strokes = strokes.filter(s => !s.endedAt || (now - s.endedAt) < (holdTime + fadeDuration));
+  if (strokes.length !== prevLen) needsRedraw = true;
+
+  if (!needsRedraw && holdTime < 9000000) {
+    for (let i = 0; i < strokes.length; i++) {
+      if (strokes[i].endedAt && (now - strokes[i].endedAt) > holdTime) {
+        needsRedraw = true;
+        break;
       }
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = s.color;
-      ctx.fillStyle = s.color;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      const pts = s.points;
-      if (pts.length === 1) {
-        ctx.beginPath();
-        ctx.arc(pts[0].x, pts[0].y, pts[0].w / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (pts.length > 1) {
-        ctx.lineWidth = pts[pts.length - 1].w || 3;
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const midX = (pts[i].x + pts[i + 1].x) / 2;
-          const midY = (pts[i].y + pts[i + 1].y) / 2;
-          ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
-        }
-        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
-        ctx.stroke();
-      }
-      ctx.restore();
     }
   }
-  requestAnimationFrame(renderCanvasLoop);
+  if (!needsRedraw) return;
+
+  fadeCtx.clearRect(0, 0, w, h);
+  for (let i = 0; i < strokes.length; i++) {
+    const s = strokes[i];
+    let alpha = 1;
+    if (s.endedAt && holdTime < 9000000) {
+      const elapsed = now - s.endedAt;
+      if (elapsed > holdTime) alpha = Math.max(0, 1 - (elapsed - holdTime) / fadeDuration);
+    }
+
+    fadeCtx.globalAlpha = alpha;
+    fadeCtx.strokeStyle = s.color;
+    fadeCtx.fillStyle = s.color;
+    fadeCtx.lineCap = "round";
+    fadeCtx.lineJoin = "round";
+
+    const pts = s.points;
+    if (pts.length === 1) {
+      fadeCtx.beginPath();
+      fadeCtx.arc(pts[0].x, pts[0].y, pts[0].w / 2, 0, Math.PI * 2);
+      fadeCtx.fill();
+    } else if (pts.length > 1) {
+      fadeCtx.lineWidth = pts[Math.floor(pts.length / 2)].w || 3;
+      fadeCtx.beginPath();
+      fadeCtx.moveTo(pts[0].x, pts[0].y);
+      for (let j = 1; j < pts.length - 1; j++) {
+        const midX = (pts[j].x + pts[j + 1].x) / 2;
+        const midY = (pts[j].y + pts[j + 1].y) / 2;
+        fadeCtx.quadraticCurveTo(pts[j].x, pts[j].y, midX, midY);
+      }
+      fadeCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      fadeCtx.stroke();
+    }
+  }
+  fadeCtx.globalAlpha = 1;
 }
 
-// ================= 7. 检验模式（联动艾宾浩斯） =================
+function ensureFadeLoop() {
+  if (fadeLoopRunning || strokes.length === 0) return;
+  fadeLoopRunning = true;
+  function step(now) {
+    if (strokes.length === 0) {
+      fadeLoopRunning = false;
+      return;
+    }
+    if (now - lastFadeTick >= 32) { // 30fps 淡出足够丝滑且完全不抢占主笔 CPU
+      lastFadeTick = now;
+      drawFadeLayer(now, false);
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(() => resizeCanvas()).observe(wrapEl);
+}
+
+// ================= 7. 检验模式 =================
 function applyQuizResultToEb(wordStr, ok) {
   const key = wordStr.toLowerCase();
   const now = Date.now();
   const curStage = ebMap[key]?.stage || 0;
   const newStage = ok ? (curStage + 1) : 1;
   const intervalObj = EB_INTERVALS[newStage - 1];
-  ebMap[key] = {
-    stage: newStage,
-    lastReview: now,
-    nextReview: intervalObj ? (now + intervalObj.ms) : (now + 365 * 24 * 3600 * 1000)
-  };
-  saveEb();
-  updateDueBadge();
-  populateChapterSelect();
+  ebMap[key] = { stage: newStage, lastReview: now, nextReview: intervalObj ? (now + intervalObj.ms) : (now + 365 * 24 * 3600 * 1000) };
+  saveEb(); updateDueBadge(); populateChapterSelect();
 }
 
 function setQuizType(type) {
   quizType = type;
-  ["spell", "en2zh", "zh2en"].forEach(t => {
-    document.getElementById(`qtab-${t}`).classList.toggle("active", t === type);
-  });
+  ["spell", "en2zh", "zh2en"].forEach(t => document.getElementById(`qtab-${t}`).classList.toggle("active", t === type));
   initQuiz();
 }
 
 function initQuiz() {
-  stats = { correct: 0, wrong: 0 };
-  updateQuizStats();
+  stats = { correct: 0, wrong: 0 }; updateQuizStats();
   quizQueue = [...filteredWords].sort(() => Math.random() - 0.5);
-  const label = document.getElementById("chapterSelect").selectedOptions[0]?.textContent || "当前词库";
-  document.getElementById("quizScopeLabel").textContent = `测试范围：${label}`;
+  document.getElementById("quizScopeLabel").textContent = `测试范围：${document.getElementById("chapterSelect").selectedOptions[0]?.textContent || "当前词库"}`;
   nextQuizQuestion();
 }
-
 function updateQuizStats() {
   document.getElementById("statCorrect").textContent = stats.correct;
   document.getElementById("statWrong").textContent = stats.wrong;
@@ -1382,21 +1200,11 @@ function updateQuizStats() {
 function nextQuizQuestion() {
   const body = document.getElementById("quizBody");
   quizAnswered = false;
-
-  if (filteredWords.length === 0) {
-    body.innerHTML = `<p style="text-align:center; padding:30px; color:var(--muted);">当前范围内没有单词，请切换右上角筛选分类。</p>`;
-    return;
-  }
+  if (filteredWords.length === 0) { body.innerHTML = `<p style="text-align:center; padding:30px; color:var(--muted);">当前范围内没有单词。</p>`; return; }
   if (quizQueue.length === 0) {
-    body.innerHTML = `
-      <div style="text-align:center; padding:30px 10px;">
-        <h2>🎉 本轮检验完成！</h2>
-        <p style="font-size:16px; color:var(--muted);">正确：<b>${stats.correct}</b> 题 &nbsp;|&nbsp; 错误：<b>${stats.wrong}</b> 题（已自动更新艾宾浩斯复习曲线）</p>
-        <button class="btn btn-primary" onclick="initQuiz()">再来一轮</button>
-      </div>`;
+    body.innerHTML = `<div style="text-align:center; padding:30px 10px;"><h2>🎉 本轮检验完成！</h2><p style="font-size:16px; color:var(--muted);">正确：<b>${stats.correct}</b> 题 &nbsp;|&nbsp; 错误：<b>${stats.wrong}</b> 题</p><button class="btn btn-primary" onclick="initQuiz()">再来一轮</button></div>`;
     return;
   }
-
   quizCurrent = quizQueue.pop();
   if (quizType === "spell") renderSpellQuiz(body);
   else if (quizType === "en2zh") renderChoiceQuiz(body, "en2zh");
@@ -1407,7 +1215,6 @@ function renderSpellQuiz(body) {
   const item = quizCurrent;
   const cached = dictCache[item.word.toLowerCase()];
   const enHint = item.en || cached?.enDef || "";
-
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <span class="chapter-tag">${escapeHtml(item.chapter || "未分类")}</span>
@@ -1418,16 +1225,14 @@ function renderSpellQuiz(body) {
         </button>
       </div>
     </div>
-
     <div style="margin:14px 0;">
       <div class="zh-meaning">${escapeHtml(item.zh)}</div>
       ${enHint ? `<div class="en-meaning" style="margin-top:8px; font-size:14px;">💡 <b>英英提示：</b>${escapeHtml(enHint)}</div>` : ""}
     </div>
-
     ${quizUseFreeCanvas ? `
       <div class="canvas-wrap" id="quizCanvasWrap" style="min-height:200px; margin:12px 0;">
         <div class="canvas-hint">在此手写默写单词，写完点击“显示答案自评”</div>
-        <canvas id="quizCanvas"></canvas>
+        <canvas id="quizCanvas" style="z-index:2;"></canvas>
       </div>
       <div style="display:flex; gap:10px; justify-content:flex-end;">
         <button class="btn" onclick="clearQuizCanvas()">擦除重写</button>
@@ -1435,9 +1240,7 @@ function renderSpellQuiz(body) {
       </div>
       <div id="quizFeedback"></div>
     ` : `
-      <div style="font-size:13px; color:var(--muted);">
-        👇 用 <b>Apple Pencil</b> 直接在框内手写英文（需开启 iPad 设置 → Apple Pencil → 随手写）：
-      </div>
+      <div style="font-size:13px; color:var(--muted);">👇 用 <b>Apple Pencil</b> 直接在框内手写英文（需开启 iPad 设置 → Apple Pencil → 随手写）：</div>
       <input id="spellInput" class="scribble-box" type="text" placeholder="手写或输入英文单词..."
         autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
         onkeydown="if(event.key==='Enter') checkSpelling()" />
@@ -1448,34 +1251,26 @@ function renderSpellQuiz(body) {
       <div id="quizFeedback"></div>
     `}
   `;
-
   if (document.getElementById("autoSpeakToggle").checked) speakWord(item.word, "en-GB");
   if (quizUseFreeCanvas) initQuizFreeCanvas();
 }
 
-function toggleQuizCanvasMode() {
-  quizUseFreeCanvas = !quizUseFreeCanvas;
-  renderSpellQuiz(document.getElementById("quizBody"));
-}
+function toggleQuizCanvasMode() { quizUseFreeCanvas = !quizUseFreeCanvas; renderSpellQuiz(document.getElementById("quizBody")); }
 
 function checkSpelling() {
   if (quizAnswered) return;
   const userAns = (document.getElementById("spellInput").value || "").trim().toLowerCase();
   const target = quizCurrent.word.trim().toLowerCase();
   if (!userAns) return;
-
   quizAnswered = true;
   const ok = userAns === target;
   if (ok) stats.correct++; else stats.wrong++;
-  updateQuizStats();
-  applyQuizResultToEb(quizCurrent.word, ok);
-
+  updateQuizStats(); applyQuizResultToEb(quizCurrent.word, ok);
   const isStar = starSet.has(target);
   document.getElementById("quizFeedback").innerHTML = `
     <div class="feedback-banner ${ok ? "ok" : "err"}">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div>
-          ${ok ? "✅ <b>拼写正确！记忆阶段已提升</b>" : `❌ <b>拼写有误（已重置至10分钟后复习）</b>，你的作答：<code>${escapeHtml(userAns)}</code>`}
+        <div>${ok ? "✅ <b>拼写正确！</b>" : `❌ <b>拼写有误</b>，你的作答：<code>${escapeHtml(userAns)}</code>`}
           <div style="margin-top:6px; font-size:18px;">正确答案：<b>${escapeHtml(quizCurrent.word)}</b></div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -1487,36 +1282,36 @@ function checkSpelling() {
   speakWord(quizCurrent.word, "en-GB");
 }
 
-let qCanvasCtx = null, qDrawing = false;
+let qCanvasCtx = null, qLast = null;
 function initQuizFreeCanvas() {
   const wrap = document.getElementById("quizCanvasWrap");
   const qc = document.getElementById("quizCanvas");
   if (!wrap || !qc) return;
-  const localDpr = window.devicePixelRatio || 1;
-  qc.width = wrap.clientWidth * localDpr;
-  qc.height = wrap.clientHeight * localDpr;
-  qCanvasCtx = qc.getContext("2d");
-  qCanvasCtx.setTransform(localDpr, 0, 0, localDpr, 0, 0);
-  qCanvasCtx.strokeStyle = "#1e293b";
-  qCanvasCtx.lineWidth = 3;
-  qCanvasCtx.lineCap = "round";
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  qc.width = wrap.clientWidth * dpr; qc.height = wrap.clientHeight * dpr;
+  qCanvasCtx = qc.getContext("2d"); qCanvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  qCanvasCtx.strokeStyle = "#1e293b"; qCanvasCtx.fillStyle = "#1e293b"; qCanvasCtx.lineWidth = 3; qCanvasCtx.lineCap = "round";
 
+  ["touchstart", "touchmove", "touchend"].forEach(ev => qc.addEventListener(ev, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
+  let qRect = qc.getBoundingClientRect();
   qc.onpointerdown = (e) => {
-    e.preventDefault(); qDrawing = true;
-    const r = qc.getBoundingClientRect();
-    qCanvasCtx.beginPath(); qCanvasCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    e.preventDefault(); qRect = qc.getBoundingClientRect();
+    const x = e.clientX - qRect.left, y = e.clientY - qRect.top;
+    qLast = { x, y };
+    qCanvasCtx.beginPath(); qCanvasCtx.arc(x, y, 1.5, 0, Math.PI * 2); qCanvasCtx.fill();
   };
   qc.onpointermove = (e) => {
-    if (!qDrawing) return; e.preventDefault();
-    const r = qc.getBoundingClientRect();
-    qCanvasCtx.lineTo(e.clientX - r.left, e.clientY - r.top); qCanvasCtx.stroke();
+    if (!qLast) return; e.preventDefault();
+    const list = (e.getCoalescedEvents?.()?.length ? e.getCoalescedEvents() : [e]);
+    for (const ev of list) {
+      const x = ev.clientX - qRect.left, y = ev.clientY - qRect.top;
+      qCanvasCtx.beginPath(); qCanvasCtx.moveTo(qLast.x, qLast.y); qCanvasCtx.lineTo(x, y); qCanvasCtx.stroke();
+      qLast = { x, y };
+    }
   };
-  qc.onpointerup = qc.onpointercancel = () => { qDrawing = false; };
+  qc.onpointerup = qc.onpointercancel = qc.onpointerleave = () => { qLast = null; };
 }
-function clearQuizCanvas() {
-  const wrap = document.getElementById("quizCanvasWrap");
-  if (qCanvasCtx && wrap) qCanvasCtx.clearRect(0, 0, wrap.clientWidth, wrap.clientHeight);
-}
+function clearQuizCanvas() { const w = document.getElementById("quizCanvasWrap"); if (qCanvasCtx && w) qCanvasCtx.clearRect(0, 0, w.clientWidth, w.clientHeight); }
 function revealQuizSelfCheck() {
   if (quizAnswered) return;
   document.getElementById("quizFeedback").innerHTML = `
@@ -1524,18 +1319,15 @@ function revealQuizSelfCheck() {
       <div style="font-size:20px; margin-bottom:10px;">标准答案：<b>${escapeHtml(quizCurrent.word)}</b> ${escapeHtml(quizCurrent.phonetic || "")}</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn" style="background:#ecfdf5; border-color:var(--success); color:#065f46;" onclick="gradeSelf(true)">✅ 我写对了</button>
-        <button class="btn" style="background:#fef2f2; border-color:var(--danger); color:#991b1b;" onclick="gradeSelf(false)">❌ 写错了（加生词本+重排）</button>
+        <button class="btn" style="background:#fef2f2; border-color:var(--danger); color:#991b1b;" onclick="gradeSelf(false)">❌ 写错了（加生词本）</button>
       </div>
     </div>`;
   speakWord(quizCurrent.word, "en-GB");
 }
 function gradeSelf(ok) {
   quizAnswered = true;
-  if (ok) stats.correct++;
-  else { stats.wrong++; starSet.add(quizCurrent.word.toLowerCase()); saveStars(); }
-  updateQuizStats();
-  applyQuizResultToEb(quizCurrent.word, ok);
-  nextQuizQuestion();
+  if (ok) stats.correct++; else { stats.wrong++; starSet.add(quizCurrent.word.toLowerCase()); saveStars(); }
+  updateQuizStats(); applyQuizResultToEb(quizCurrent.word, ok); nextQuizQuestion();
 }
 
 function renderChoiceQuiz(body, mode) {
@@ -1545,7 +1337,6 @@ function renderChoiceQuiz(body, mode) {
   const isEn2Zh = mode === "en2zh";
   const cached = dictCache[item.word.toLowerCase()];
   const enHint = item.en || cached?.enDef || "";
-
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span class="chapter-tag">${escapeHtml(item.chapter || "未分类")}</span>
@@ -1569,21 +1360,18 @@ function selectChoice(btn, chosenWord) {
   const target = quizCurrent.word;
   const ok = chosenWord.toLowerCase() === target.toLowerCase();
   if (ok) stats.correct++; else stats.wrong++;
-  updateQuizStats();
-  applyQuizResultToEb(target, ok);
-
+  updateQuizStats(); applyQuizResultToEb(target, ok);
   document.querySelectorAll("#choiceOptions .option-btn").forEach(b => {
     b.disabled = true;
     if (b.dataset.word.toLowerCase() === target.toLowerCase()) b.classList.add("correct");
     else if (b === btn && !ok) b.classList.add("wrong");
   });
-
   const cached = dictCache[target.toLowerCase()];
   const enDef = quizCurrent.en || cached?.enDef || "";
   const isStar = starSet.has(target.toLowerCase());
   document.getElementById("quizFeedback").innerHTML = `
     <div class="feedback-banner ${ok ? "ok" : "err"}">
-      <div>${ok ? "✅ <b>回答正确！</b>" : "❌ <b>答错了（10分钟后将再次提醒）</b>"}</div>
+      <div>${ok ? "✅ <b>回答正确！</b>" : "❌ <b>答错了（10分钟后重现）</b>"}</div>
       <div style="margin-top:6px;"><b>${escapeHtml(target)}</b>：${escapeHtml(quizCurrent.zh)}</div>
       ${enDef ? `<div style="margin-top:4px; font-size:13px; opacity:0.9;">英英：${escapeHtml(enDef)}</div>` : ""}
       <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
@@ -1598,26 +1386,20 @@ function starQuizWord(btn) {
   if (!quizCurrent) return;
   const key = quizCurrent.word.toLowerCase();
   if (starSet.has(key)) starSet.delete(key); else starSet.add(key);
-  saveStars();
-  populateChapterSelect();
+  saveStars(); populateChapterSelect();
   btn.textContent = starSet.has(key) ? "⭐ 已收藏" : "☆ 加入生词本";
 }
 
-// ================= 8. 艾宾浩斯面板、日历导出 & 本地 PDF 提取 =================
+// ================= 8. 记忆看板、TXT/CSV 一键文件导入 =================
 function renderEbDashboard() {
   const now = Date.now();
   let newCnt = 0, learningCnt = 0, dueCnt = 0, masteredCnt = 0;
-
   for (const w of allWords) {
     const rec = ebMap[w.word.toLowerCase()];
     if (!rec || rec.stage === 0) newCnt++;
     else if (rec.stage > EB_INTERVALS.length) masteredCnt++;
-    else {
-      learningCnt++;
-      if (now >= rec.nextReview) dueCnt++;
-    }
+    else { learningCnt++; if (now >= rec.nextReview) dueCnt++; }
   }
-
   document.getElementById("ebDashboard").innerHTML = `
     <div class="stat-tile"><div class="num">${newCnt}</div><div class="lbl">🆕 未学新词</div></div>
     <div class="stat-tile"><div class="num" style="color:var(--primary);">${learningCnt}</div><div class="lbl">🔄 艾宾浩斯追踪中</div></div>
@@ -1628,288 +1410,149 @@ function renderEbDashboard() {
 
 function exportCalendarReminder() {
   const tomorrow = new Date(Date.now() + 24 * 3600 * 1000);
-  const y = tomorrow.getFullYear();
-  const m = String(tomorrow.getMonth() + 1).padStart(2, "0");
-  const d = String(tomorrow.getDate()).padStart(2, "0");
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//IELTS Vocab//CN",
-    "BEGIN:VEVENT",
-    `DTSTART;TZID=Asia/Shanghai:${y}${m}${d}T090000`,
-    `DTEND;TZID=Asia/Shanghai:${y}${m}${d}T093000`,
-    "SUMMARY:📖 雅思词汇真经 · 艾宾浩斯到期复习",
-    "DESCRIPTION:打开你的 iPad 雅思单词本，清理今日到期的遗忘曲线单词！",
-    "BEGIN:VALARM",
-    "TRIGGER:-PT0M",
-    "ACTION:DISPLAY",
-    "DESCRIPTION:Reminder",
-    "END:VALARM",
-    "END:VEVENT",
-    "END:VCALENDAR"
-  ].join("\r\n");
-
-  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const y = tomorrow.getFullYear(), m = String(tomorrow.getMonth() + 1).padStart(2, "0"), d = String(tomorrow.getDate()).padStart(2, "0");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//IELTS Vocab//CN","BEGIN:VEVENT",
+    `DTSTART;TZID=Asia/Shanghai:${y}${m}${d}T090000`,`DTEND;TZID=Asia/Shanghai:${y}${m}${d}T093000`,
+    "SUMMARY:📖 雅思词汇真经 · 艾宾浩斯到期复习","DESCRIPTION:打开你的 iPad 雅思单词本清理待复习单词！",
+    "BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:Reminder","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "ielts-review-reminder.ics";
-  a.click();
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "ielts-review-reminder.ics"; a.click();
 }
 
 function enableBrowserNotification() {
-  if (!("Notification" in window)) return alert("当前浏览器不支持网页通知，建议使用“添加到 iPad 日历”功能。");
-  Notification.requestPermission().then(perm => {
-    if (perm === "granted") {
-      new Notification("📖 雅思真经提醒已开启", { body: "网页保持打开时，有单词到期会向你发送通知！" });
-    } else {
-      alert("未获得通知权限，你可以点击旁边的“添加到 iPad 日历”来设置每天定时提醒。");
-    }
+  if (!("Notification" in window)) return alert("当前浏览器不支持网页通知，建议使用“添加到 iPad 日历”。");
+  Notification.requestPermission().then(p => {
+    if (p === "granted") new Notification("📖 雅思真经提醒已开启", { body: "有单词到期时会自动提醒你！" });
+    else alert("未获得权限，建议用旁边的“添加到 iPad 日历”。");
   });
 }
 
-// 每60秒检查一次到期状态（如果开启了通知且有新到期）
-let lastNotifiedDue = 0;
-setInterval(() => {
-  updateDueBadge();
-  const dueCount = getDueWords().length;
-  if (dueCount > lastNotifiedDue && "Notification" in window && Notification.permission === "granted") {
-    new Notification("🔔 艾宾浩斯复习提醒", { body: `你有 ${dueCount} 个雅思单词已到达遗忘临界点，快来巩固一下！` });
-  }
-  lastNotifiedDue = dueCount;
-}, 60000);
-
-// PDF 提取逻辑
-async function parsePdfFile() {
-  const fileInput = document.getElementById("pdfFileInput");
-  const statusEl = document.getElementById("pdfStatus");
-  const file = fileInput.files[0];
-  if (!file) return alert("请先选择一个 PDF 文件！");
-  if (typeof pdfjsLib === "undefined") {
-    return alert("PDF 解析引擎加载失败（请检查网络连接后刷新页面，或使用 AI 提示词转换）。");
-  }
-
-  const startPage = Math.max(1, parseInt(document.getElementById("pdfStartPage").value || "1", 10));
-  const endPage = Math.max(startPage, parseInt(document.getElementById("pdfEndPage").value || "15", 10));
-
-  statusEl.innerHTML = "⏳ 正在读取并解析 PDF，请稍候...";
-
-  try {
-    const buffer = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-    const realEnd = Math.min(endPage, pdf.numPages);
-
-    let fullLines = [];
-    for (let p = startPage; p <= realEnd; p++) {
-      statusEl.innerHTML = `⏳ 正在解析第 ${p} / ${realEnd} 页（共 ${pdf.numPages} 页）...`;
-      const page = await pdf.getPage(p);
-      const textContent = await page.getTextContent();
-
-      // 按 Y 坐标分行聚合文本块
-      const rows = {};
-      for (const item of textContent.items) {
-        if (!item.str.trim()) continue;
-        const y = Math.round(item.transform[5] / 4) * 4;
-        if (!rows[y]) rows[y] = [];
-        rows[y].push({ x: item.transform[4], str: item.str });
-      }
-      const sortedYs = Object.keys(rows).map(Number).sort((a, b) => b - a);
-      for (const y of sortedYs) {
-        const line = rows[y].sort((a, b) => a.x - b.x).map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
-        if (line) fullLines.push(line);
-      }
-    }
-
-    if (fullLines.length === 0) {
-      statusEl.innerHTML = `⚠️ <b>未检测到可提取文字！</b>这本 PDF 可能是<b>扫描图片版</b>。请点击：
-        <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="copyAiPrompt()">📋 复制 AI 提取提示词</button> 然后直接把 PDF 发给 Kimi / DeepSeek / ChatGPT 提取！`;
-      return;
-    }
-
-    const parsed = smartParseVocabLines(fullLines);
-    if (parsed.length === 0) {
-      document.getElementById("importText").value = fullLines.slice(0, 80).join("\n");
-      statusEl.innerHTML = `⚠️ 已提取 ${fullLines.length} 行原始文字到下方框内，但未能自动匹配标准“单词+中文”格式，你可以手动微调或发给 AI 整理。`;
-    } else {
-      document.getElementById("importText").value = parsed.join("\n");
-      statusEl.innerHTML = `✅ 成功从第 ${startPage}-${realEnd} 页提取出 <b>${parsed.length}</b> 个词汇到下方预览区！请核对无误后点击「✅ 导入并追加到词库」。`;
-    }
-  } catch (err) {
-    statusEl.innerHTML = `❌ 解析出错：${escapeHtml(err.message)}。如果是扫描版 PDF，建议使用 AI 提示词提取。`;
-  }
+function importFromTextFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = reader.result || "";
+    const count = parseAndAddText(text);
+    alert(`✅ 从文件 "${file.name}" 成功导入 ${count} 个新单词！`);
+    e.target.value = "";
+  };
+  reader.readAsText(file, "UTF-8");
 }
 
-function smartParseVocabLines(lines) {
-  const results = [];
-  let currentChapter = "PDF 导入词库";
-  const seen = new Set();
+function parseAndAddText(raw) {
+  const lines = raw.split(/\r?\n/);
+  let added = 0;
+  let currentChapter = "导入词库";
+  const existingMap = new Map(allWords.map(w => [w.word.toLowerCase(), w]));
+  const chRegex = /(第[一二三四五六七八九十\d]+[章单元节]|Chapter\s*\d+|LIST\s*\d+|Ch\d+)/i;
 
-  // 常见词性或中文标识
-  const chRegex = /(第[一二三四五六七八九十\d]+[章单元节]|Chapter\s*\d+|LIST\s*\d+|自然地理|植物研究|动物保护|太空探索|学校教育|科技发明|文化历史|语言演化|娱乐运动|物品材料|时尚潮流|饮食健康|建筑场所|交通旅游|国家政府|社会经济|法律法规|沙场征战|情感态度|行为动作)/i;
-  // 匹配行内：可选序号 + 英文单词 + 可选音标 + 中文/词性
-  const inlineRegex = /^(?:\d+[\.\、\s]*)?([a-zA-Z][a-zA-Z\-']{1,28})\s*(?:([\/\[][^\/\]]+[\/\]])\s*)?((?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int)\.?\s*.*)|(?:[\u4e00-\u9fa5].*))$/i;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (line.length < 30 && chRegex.test(line) && !/[a-z]{4,}\s+[\u4e00-\u9fa5]/.test(line)) {
-      currentChapter = line.replace(/^[\d\.\s]+/, "").trim();
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line.length < 35 && chRegex.test(line) && !/[a-z]{3,}\s*[\|\t,]\s*[\u4e00-\u9fa5]/.test(line)) {
+      currentChapter = line.replace(/^#+\s*/, "").trim();
       continue;
     }
 
-    const m = line.match(inlineRegex);
-    if (m) {
-      const word = m[1].trim();
-      const ipa = (m[2] || "").trim();
-      const zh = (m[3] || "").trim();
-      if (word.length >= 2 && /[\u4e00-\u9fa5]/.test(zh) && !seen.has(word.toLowerCase())) {
-        seen.add(word.toLowerCase());
-        results.push(`${word} | ${zh} | ${currentChapter}${ipa ? " | " + ipa : ""}`);
-        continue;
+    let word = "", zh = "", chapter = currentChapter, phonetic = "", note = "";
+    if (line.includes("|") || line.includes("\t")) {
+      const parts = line.includes("|") ? line.split("|") : line.split("\t");
+      word = (parts[0] || "").trim();
+      zh = (parts[1] || "").trim();
+      if (parts[2]?.trim()) chapter = parts[2].trim();
+      phonetic = (parts[3] || "").trim();
+      note = (parts[4] || "").trim();
+    } else if (line.includes(",")) {
+      const parts = line.split(",");
+      word = parts[0].replace(/^"|"$/g, "").trim();
+      zh = (parts[1] || "").replace(/^"|"$/g, "").trim();
+      if (parts[2]?.trim()) chapter = parts[2].replace(/^"|"$/g, "").trim();
+    } else {
+      const m = line.match(/^(?:\d+[\.\、\s]*)?([a-zA-Z][a-zA-Z\-\s']{1,30}?)\s*(?:([\/\[][^\/\]]+[\/\]])\s*)?((?:(?:n|v|vt|vi|adj|adv|prep|conj)\.?|[\u4e00-\u9fa5]).*)$/i);
+      if (m) {
+        word = m[1].trim();
+        phonetic = (m[2] || "").trim();
+        zh = m[3].trim();
       }
     }
 
-    // 处理“单词占一行，释义在下一行”的排版
-    const wordOnly = line.match(/^(?:\d+[\.\、\s]*)?([a-zA-Z][a-zA-Z\-']{1,28})\s*([\/\[][^\/\]]+[\/\]])?$/);
-    if (wordOnly && i + 1 < lines.length) {
-      const nextLine = lines[i + 1];
-      if (/^(?:n|v|vt|vi|adj|adv|prep|conj)\.|[\u4e00-\u9fa5]/.test(nextLine)) {
-        const word = wordOnly[1].trim();
-        const ipa = (wordOnly[2] || "").trim();
-        if (!seen.has(word.toLowerCase())) {
-          seen.add(word.toLowerCase());
-          results.push(`${word} | ${nextLine} | ${currentChapter}${ipa ? " | " + ipa : ""}`);
-          i++;
-        }
-      }
-    }
-  }
-  return results;
-}
-
-function copyAiPrompt() {
-  const promptText = `请帮我把我发给你的《雅思词汇真经》PDF 页面中的所有单词提取出来，严格按照下面格式输出纯文本（不要多余的解释，每行一个单词）：\n\n单词 | 词性和中文释义 | 所属章节名 | 音标(如有)\n\n示例：\natmosphere | n. 大气层；气氛 | Ch1 自然地理 | /ˈætməsfɪə/\nglacier | n. 冰川 | Ch1 自然地理 | /ˈɡlæsiə/`;
-  navigator.clipboard.writeText(promptText).then(() => {
-    alert("✅ AI 提取提示词已复制！去 Kimi / DeepSeek / ChatGPT 上传你的 PDF 并粘贴发送，再把结果粘回这里即可。");
-  }).catch(() => {
-    prompt("请手动复制以下提示词：", promptText);
-  });
-}
-
-function importBulkWords() {
-  const raw = document.getElementById("importText").value.trim();
-  if (!raw) return alert("请先提取或粘贴要导入的单词内容！");
-
-  const lines = raw.split(/\r?\n/);
-  let added = 0;
-  const existingMap = new Map(allWords.map(w => [w.word.toLowerCase(), w]));
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    const parts = trimmed.includes("|") ? trimmed.split("|") : trimmed.split("\t");
-    const word = (parts[0] || "").trim();
-    if (!word || !/[a-zA-Z]/.test(word)) continue;
-
-    const item = {
-      word,
-      zh: (parts[1] || "").trim() || "（待补充中文释义）",
-      chapter: (parts[2] || "").trim() || "自定义词库",
-      phonetic: (parts[3] || "").trim(),
-      note: (parts[4] || "").trim(),
-      en: "",
-      example: ""
-    };
-
+    if (!word || !/[a-zA-Z]{2,}/.test(word)) continue;
     if (!existingMap.has(word.toLowerCase())) {
+      const item = { word, zh: zh || "（待补充）", chapter, phonetic, note, en: "", example: "" };
       allWords.push(item);
       existingMap.set(word.toLowerCase(), item);
       added++;
     }
   }
+  saveWords(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
+  return added;
+}
 
-  saveWords();
-  populateChapterSelect();
-  applyFilter();
-  renderEbDashboard();
-  renderManageTable();
+function importBulkWords() {
+  const raw = document.getElementById("importText").value.trim();
+  if (!raw) return alert("请先粘贴要导入的单词内容！");
+  const added = parseAndAddText(raw);
   document.getElementById("importText").value = "";
-  alert(`成功导入 ${added} 个新单词！`);
+  alert(`✅ 成功导入 ${added} 个新单词！`);
+}
+
+function copyAiPrompt() {
+  const promptText = `请提取图片/PDF 中的《雅思词汇真经》单词，严格按照如下纯文本格式输出（每行一个单词，不要多余解释）：\n单词 | 词性和中文释义 | 章节名 | 音标\n示例：\natmosphere | n. 大气层；气氛 | Ch1 自然地理 | /ˈætməsfɪə/`;
+  navigator.clipboard.writeText(promptText).then(() => alert("✅ 提示词已复制！发给 Kimi / DeepSeek / ChatGPT 配合 PDF 截图即可。")).catch(() => prompt("请复制：", promptText));
 }
 
 function renderManageTable() {
   const onlyStar = document.getElementById("manageOnlyStar").checked;
   const list = onlyStar ? allWords.filter(w => starSet.has(w.word.toLowerCase())) : allWords;
   document.getElementById("manageCount").textContent = list.length;
-
   document.getElementById("manageTableBody").innerHTML = list.map(w => {
-    const key = w.word.toLowerCase();
-    const starred = starSet.has(key);
-    const ebInfo = getEbStatusInfo(w.word);
-    return `
-      <tr>
-        <td><button class="btn" style="padding:3px 8px;" onclick="toggleStarByWord('${escapeJs(key)}')">${starred ? "⭐" : "☆"}</button></td>
-        <td><b>${escapeHtml(w.word)}</b></td>
-        <td>${escapeHtml(w.zh)}</td>
-        <td><span class="chapter-tag">${escapeHtml(w.chapter || "")}</span></td>
-        <td><span class="eb-badge ${ebInfo.cls}">${escapeHtml(ebInfo.text)}</span></td>
-        <td><button class="btn" style="padding:3px 8px; color:var(--danger);" onclick="deleteWord('${escapeJs(key)}')">删除</button></td>
-      </tr>`;
+    const key = w.word.toLowerCase(), starred = starSet.has(key), ebInfo = getEbStatusInfo(w.word);
+    return `<tr>
+      <td><button class="btn" style="padding:3px 8px;" onclick="toggleStarByWord('${escapeJs(key)}')">${starred ? "⭐" : "☆"}</button></td>
+      <td><b>${escapeHtml(w.word)}</b></td>
+      <td>${escapeHtml(w.zh)}</td>
+      <td><span class="chapter-tag">${escapeHtml(w.chapter || "")}</span></td>
+      <td><span class="eb-badge ${ebInfo.cls}">${escapeHtml(ebInfo.text)}</span></td>
+      <td><button class="btn" style="padding:3px 8px; color:var(--danger);" onclick="deleteWord('${escapeJs(key)}')">删除</button></td>
+    </tr>`;
   }).join("");
 }
 
-function toggleStarByWord(key) {
-  if (starSet.has(key)) starSet.delete(key); else starSet.add(key);
-  saveStars(); populateChapterSelect(); renderManageTable();
-}
-
+function toggleStarByWord(key) { if (starSet.has(key)) starSet.delete(key); else starSet.add(key); saveStars(); populateChapterSelect(); renderManageTable(); }
 function deleteWord(key) {
-  allWords = allWords.filter(w => w.word.toLowerCase() !== key);
-  starSet.delete(key);
-  delete ebMap[key];
-  saveWords(); saveStars(); saveEb();
-  updateDueBadge(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
+  allWords = allWords.filter(w => w.word.toLowerCase() !== key); starSet.delete(key); delete ebMap[key];
+  saveWords(); saveStars(); saveEb(); updateDueBadge(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
 }
-
 function exportBackup() {
-  const data = { words: allWords, stars: [...starSet], ebMap, exportedAt: new Date().toISOString() };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `ielts-vocab-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ words: allWords, stars: [...starSet], ebMap }, null, 2)], { type: "application/json" }));
+  a.download = `ielts-vocab-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
 }
-
 function importBackupJson(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
     try {
-      const data = JSON.parse(reader.result);
-      if (Array.isArray(data.words)) allWords = data.words;
-      if (Array.isArray(data.stars)) starSet = new Set(data.stars);
-      if (data.ebMap) ebMap = data.ebMap;
-      saveWords(); saveStars(); saveEb();
-      updateDueBadge(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
+      const d = JSON.parse(r.result);
+      if (Array.isArray(d.words)) allWords = d.words;
+      if (Array.isArray(d.stars)) starSet = new Set(d.stars);
+      if (d.ebMap) ebMap = d.ebMap;
+      saveWords(); saveStars(); saveEb(); updateDueBadge(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
       alert("✅ 备份恢复成功！");
-    } catch (err) { alert("备份文件格式错误！"); }
+    } catch (err) { alert("文件格式有误！"); }
   };
-  reader.readAsText(file);
+  r.readAsText(file);
 }
-
 function resetDefaultWords() {
-  if (!confirm("确定要恢复初始示例词库吗？")) return;
-  allWords = [...DEFAULT_WORDS];
-  ebMap = {};
-  saveWords(); saveEb();
+  if (!confirm("确定恢复为内置的 22 章核心词库吗？")) return;
+  allWords = [...DEFAULT_WORDS]; ebMap = {}; saveWords(); saveEb();
   updateDueBadge(); populateChapterSelect(); applyFilter(); renderEbDashboard(); renderManageTable();
 }
 
-function escapeHtml(str) {
-  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-function escapeJs(str) {
-  return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
+function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escapeJs(s) { return String(s || "").replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
 
 // ================= 9. 初始化 =================
 window.addEventListener("resize", resizeCanvas);
@@ -1921,7 +1564,6 @@ populateChapterSelect();
 applyFilter();
 resizeCanvas();
 renderReciteCard();
-requestAnimationFrame(renderCanvasLoop);
 </script>
 </body>
 </html>
